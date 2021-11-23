@@ -14,7 +14,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 
 	private RectTransform rectTransform;
 	private Canvas canvas;
-
+	
 	private void Awake()
 	{
 		rectTransform = GetComponent<RectTransform>();
@@ -28,6 +28,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			return;
 		}
 
+		canvas.sortingOrder = 2;
 		OnBeginDragHandler?.Invoke(eventData);
 	}
 
@@ -78,6 +79,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			}
 		}
 
+		canvas.sortingOrder = 1;
 		rectTransform.anchoredPosition = StartPosition;
 		OnEndDragHandler?.Invoke(eventData, false);
 	}

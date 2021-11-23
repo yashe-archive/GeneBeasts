@@ -2,18 +2,25 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class OnDropChangeStats : MonoBehaviour
 {
-    public EquipmentSlot EquipmentSlot;
+    public EquipmentSlot equipmentSlot;
 
     private void Start()
     {
-        EquipmentSlot.DropArea.OnDropHandler += OnItemDropped;
+        equipmentSlot.DropArea.OnDropHandler += OnItemDropped;
+        equipmentSlot.OnItemRemoved += OnItemRemoved;
     }
 
-    private void OnItemDropped(DraggableComponent obj)
+    private static void OnItemRemoved(DraggableComponent obj)
     {
-        Debug.Log("Item Stats Added " + obj.name);
+        Debug.Log("Item Stats Removed " + obj.name);
+    }
+
+    private static void OnItemDropped(DraggableComponent obj)
+    {
+            Debug.Log("Item Stats Added " + obj.name);
     }
 }

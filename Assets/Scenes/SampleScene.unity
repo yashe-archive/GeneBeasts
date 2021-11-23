@@ -3341,7 +3341,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab7d883eaab7e8a4180e0d1ca131274f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  EquipmentSlot: {fileID: 2066054323}
+  equipmentSlot: {fileID: 2066054323}
 --- !u!1 &438656700
 GameObject:
   m_ObjectHideFlags: 0

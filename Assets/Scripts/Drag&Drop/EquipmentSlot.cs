@@ -6,9 +6,12 @@ public class EquipmentSlot : MonoBehaviour
 {
 	[HideInInspector]
 	public DropArea DropArea;
-	protected DraggableComponent CurrentItem = null;
+
+	private DraggableComponent CurrentItem = null;
 
 	private DisableDropCondition disableDropCondition;
+	
+	public event Action<DraggableComponent> OnItemRemoved;
 
 	protected virtual void Awake()
 	{
@@ -50,7 +53,7 @@ public class EquipmentSlot : MonoBehaviour
 		{
 			return;
 		}
-
+		OnItemRemoved?.Invoke(CurrentItem);
 		DropArea.DropConditions.Remove(disableDropCondition); //We dropped the component in another slot so we can remove the DisableDropCondition
 		CurrentItem.OnBeginDragHandler -= CurrentItemOnBeginDrag; //We make sure to remove this listener as the item is no longer in this slot
 		CurrentItem = null; //We no longer have an item in this slot, so we remove the reference
