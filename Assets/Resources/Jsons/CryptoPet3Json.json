@@ -1,0 +1,27 @@
+{
+  "CryptoPet3": {
+  "ability_slots": 2,
+  "attribute_slots": 5,
+  "attributes": {
+    "ATT": 35,
+    "DEF": 120,
+    "DEX": 100,
+    "HP": 100,
+    "SPD": 80,
+    "STA": 100
+  },
+  "epoch": 1,
+  "generation": 1,
+  "image": "ipfs://QmaZByGtyttiMx551XD2Ry73wEmpm8CHCDLOjCVakGi56b",
+  "name": "CryptoPet #3",
+  "special_attack_slots": 2,
+  "species_rarity": "Rare",
+  "traits": {
+    "background": "Special Stars",
+    "crypto_logos": "DOT",
+    "egg_shell": "Yellow"
+  },
+  "types": "Earth"
+}
+}
+

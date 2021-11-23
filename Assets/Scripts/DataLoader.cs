@@ -98,7 +98,7 @@ public class DataLoader : MonoBehaviour
     private void LoadAssetsFromResources(string assetId)
     {
         //Load CryptoPet json from resources
-        var jsonFilePath = assetId + "Json";
+        var jsonFilePath = "Jsons/" + assetId + "Json";
         var loadedJsonFile = Resources.Load<TextAsset>(jsonFilePath);
         
        
@@ -111,7 +111,7 @@ public class DataLoader : MonoBehaviour
         
 
         //Load Image for corresponding AssetId
-        var imageFilePath = assetId + "Image";
+        var imageFilePath = "Images/" + assetId + "Image";
         var cryptoPetImage = Resources.Load<Sprite>(imageFilePath);
         
         //Load cryptoPetId as key with image and json as values into a dictionary
