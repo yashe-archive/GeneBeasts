@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: LuckiestGuy SDF 1
   m_EditorClassIdentifier: 
-  hashCode: 522651456
+  hashCode: -2063213743
   material: {fileID: 4611021790922748882}
-  materialHashCode: -910960800
+  materialHashCode: 731593425
   m_Version: 1.1.0
   m_SourceFontFileGUID: e440892ad9b17cc40aa984ee15200579
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: e440892ad9b17cc40aa984ee15200579, type: 3}
@@ -700,6 +700,20 @@ MonoBehaviour:
       m_Height: 63
     m_Scale: 1
     m_AtlasIndex: 0
+  - m_Index: 65
+    m_Metrics:
+      m_Width: 41.9375
+      m_Height: 61.4375
+      m_HorizontalBearingX: 1.53125
+      m_HorizontalBearingY: 62.3125
+      m_HorizontalAdvance: 44.609375
+    m_GlyphRect:
+      m_X: 81
+      m_Y: 256
+      m_Width: 43
+      m_Height: 63
+    m_Scale: 1
+    m_AtlasIndex: 0
   - m_Index: 105
     m_Metrics:
       m_Width: 18.453125
@@ -742,20 +756,6 @@ MonoBehaviour:
       m_Height: 20
     m_Scale: 1
     m_AtlasIndex: 0
-  - m_Index: 65
-    m_Metrics:
-      m_Width: 41.9375
-      m_Height: 61.4375
-      m_HorizontalBearingX: 1.53125
-      m_HorizontalBearingY: 62.3125
-      m_HorizontalAdvance: 44.609375
-    m_GlyphRect:
-      m_X: 81
-      m_Y: 256
-      m_Width: 43
-      m_Height: 63
-    m_Scale: 1
-    m_AtlasIndex: 0
   - m_Index: 367
     m_Metrics:
       m_Width: 21.546875
@@ -774,6 +774,10 @@ MonoBehaviour:
   - m_ElementType: 1
     m_Unicode: 32
     m_GlyphIndex: 3
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 33
+    m_GlyphIndex: 367
     m_Scale: 1
   - m_ElementType: 1
     m_Unicode: 46
@@ -968,16 +972,12 @@ MonoBehaviour:
     m_GlyphIndex: 63
     m_Scale: 1
   - m_ElementType: 1
-    m_Unicode: 8230
-    m_GlyphIndex: 129
-    m_Scale: 1
-  - m_ElementType: 1
     m_Unicode: 122
     m_GlyphIndex: 65
     m_Scale: 1
   - m_ElementType: 1
-    m_Unicode: 33
-    m_GlyphIndex: 367
+    m_Unicode: 8230
+    m_GlyphIndex: 129
     m_Scale: 1
   m_AtlasTextures:
   - {fileID: 3417438832315138288}
@@ -2399,7 +2399,7 @@ Material:
     - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _GlowColor: {r: 0, g: 1, b: 0, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
-    - _OutlineColor: {r: 0, g: 0, b: 1, a: 1}
+    - _OutlineColor: {r: 0.21137415, g: 0.21137415, b: 0.4716981, a: 1}
     - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
