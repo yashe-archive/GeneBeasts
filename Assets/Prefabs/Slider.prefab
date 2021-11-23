@@ -548,8 +548,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: HP
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 67e57e95805c59241b8469c6703f6c69, type: 2}
-  m_sharedMaterial: {fileID: 4611021790922748882, guid: 67e57e95805c59241b8469c6703f6c69, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 22903dfe4357140c5a30b380a69b3929, type: 2}
+  m_sharedMaterial: {fileID: 4611021790922748882, guid: 22903dfe4357140c5a30b380a69b3929, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
