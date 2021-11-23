@@ -2,97 +2,38 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class DataLoader : MonoBehaviour
+public class AvailableCryptoPetsManager : MonoBehaviour
 {
-    [Header("Wallet Address Screen")]
-    public TMP_InputField walletAddress;
-    public Button walletContinue;
-    public Button walletBack;
-    public TextMeshProUGUI walletWarning;
     
-    [Header("Team Size Screen")]
-    public Toggle threePets;
-    public Toggle sixPets;
-    public Toggle ninePets;
-    public Button teamSizeContinue;
-    public Button teamSizeBack;
-    
-    [Header("Available CryptoPets Screen")]
-    // Start is called before the first frame update
+    public GameObject availableCryptoPetsScreen;
     public GameObject cryptoPetsPrefab;
     public GameObject scrollViewContent;
     public Button availableContinue;
     public Button availableBack;
     
-    [Header("CryptoPets Data Screen")]
-    public CustomSlider attSlider;
-    public CustomSlider defSlider;
-    public CustomSlider dexSlider;
-    public CustomSlider hpSlider;
-    public CustomSlider spdSlider;
-    public CustomSlider staSlider;
     
-    
-
-    private void SetupWalletScreen()
+    private void OnEnable()
     {
-        walletAddress.text = "";
-        
-        walletContinue.onClick.RemoveAllListeners();
-        walletContinue.onClick.AddListener(delegate
-        {
-            
-        });
-        
-        walletBack.onClick.RemoveAllListeners();
-        walletBack.onClick.AddListener(delegate
-        {
-            
-        });
+        EventManager.SetupAvailableCryptoPetsScreen += SetupAvailableCryptoPetsScreen;
+    }
+    private void OnDisable()
+    {
+        EventManager.SetupAvailableCryptoPetsScreen -= SetupAvailableCryptoPetsScreen;
     }
     
-    private void SetupTeamSize()
-    {
-        teamSizeContinue.onClick.RemoveAllListeners();
-        teamSizeContinue.onClick.AddListener(delegate
-        {
-            
-        });
-        
-        teamSizeBack.onClick.RemoveAllListeners();
-        teamSizeBack.onClick.AddListener(delegate
-        {
-            
-        });
-    }
     
     private void SetupAvailableCryptoPetsScreen()
     {
-        availableContinue.onClick.RemoveAllListeners();
-        availableContinue.onClick.AddListener(delegate
-        {
-            
-        });
+        availableCryptoPetsScreen.SetActive(true);
         
-        availableBack.onClick.RemoveAllListeners();
-        availableBack.onClick.AddListener(delegate
-        {
-            
-        });
-    }
-
-    private void Start()
-    {
-        foreach (var asset in cryptoPetAssets)
+        foreach (var asset in _cryptoPetAssets)
         {
             LoadAssetsFromResources(asset);
         }
-
-        foreach (var cryptoPet in CryptoPetsLoaded)
+        foreach (var cryptoPet in _cryptoPetsLoaded)
         {
             var cryptoPetSpawned = Instantiate(cryptoPetsPrefab, scrollViewContent.transform);
             cryptoPetSpawned.GetComponent<Image>().sprite = cryptoPet.Value.Item1;
@@ -128,21 +69,22 @@ public class DataLoader : MonoBehaviour
             // });
             
         }
-
-    }
-
-    private static void SwitchSliderDynamic(CustomSlider customSlider)
-    {
-        customSlider.slider.fillRect = customSlider.dynamicAttributes;
-        customSlider.dynamicAttributeFillerImage.color = new Color(0, 251, 255, 255);
-    }
-
-    private static void SwitchSliderLoaded(CustomSlider customSlider)
-    {
-        customSlider.slider.fillRect = customSlider.loadedAttributes;
+        
+        availableContinue.onClick.RemoveAllListeners();
+        availableContinue.onClick.AddListener(delegate
+        {
+            
+        });
+        
+        availableBack.onClick.RemoveAllListeners();
+        availableBack.onClick.AddListener(delegate
+        {
+            availableCryptoPetsScreen.SetActive(false);
+            EventManager.SetupTeamSizeScreen?.Invoke();
+        });
     }
     
-    private List<string> cryptoPetAssets = new List<string>
+    private readonly List<string> _cryptoPetAssets = new List<string>
     {
         "CryptoPet1",
         "CryptoPet2",
@@ -160,7 +102,7 @@ public class DataLoader : MonoBehaviour
         "CryptoPet14"
     };
 
-    private Dictionary<string, Tuple<Sprite,CryptoPet>> CryptoPetsLoaded = new Dictionary<string, Tuple<Sprite,CryptoPet>>();
+    private readonly Dictionary<string, Tuple<Sprite,CryptoPet>> _cryptoPetsLoaded = new Dictionary<string, Tuple<Sprite,CryptoPet>>();
 
 
     //Loading CryptoPets Json From Unity Resource Folder 
@@ -176,6 +118,8 @@ public class DataLoader : MonoBehaviour
      
         //Using #Identifier key to parse the result into user defined class
         var cryptoPetId = jsonFile.Keys.FirstOrDefault();
+        if (cryptoPetId == null) return;
+        
         var cryptoPetJson = jsonFile[cryptoPetId];
         
 
@@ -184,6 +128,7 @@ public class DataLoader : MonoBehaviour
         var cryptoPetImage = Resources.Load<Sprite>(imageFilePath);
         
         //Load cryptoPetId as key with image and json as values into a dictionary
-        CryptoPetsLoaded.Add(cryptoPetId, new Tuple<Sprite,CryptoPet>(cryptoPetImage,cryptoPetJson));
+        _cryptoPetsLoaded.Add(cryptoPetId, new Tuple<Sprite,CryptoPet>(cryptoPetImage,cryptoPetJson));
     }
+
 }
