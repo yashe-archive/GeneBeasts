@@ -69,6 +69,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			}
 		}
 
+		canvas.sortingOrder = 1;
 		if (dropArea != null)
 		{
 			if (dropArea.Accepts(this))
@@ -79,7 +80,6 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			}
 		}
 
-		canvas.sortingOrder = 1;
 		rectTransform.anchoredPosition = StartPosition;
 		OnEndDragHandler?.Invoke(eventData, false);
 	}
