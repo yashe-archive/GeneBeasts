@@ -1,26 +1,46 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class OnDropChangeStats : MonoBehaviour
 {
-    public EquipmentSlot equipmentSlot;
-
-    private void Start()
+    public List<EquipmentSlot> equipmentSlot;
+    
+    private void OnEnable()
     {
-        equipmentSlot.DropArea.OnDropHandler += OnItemDropped;
-        equipmentSlot.OnItemRemoved += OnItemRemoved;
+        foreach (var variable in equipmentSlot)
+        {
+            variable.dropArea.OnDropHandler += OnItemDropped;
+            variable.OnItemRemoved += OnItemRemoved;
+        }
+
+        EventManager.ResetTokenHandlers += Reset;
+    }
+    private void OnDisable()
+    {
+        foreach (var variable in equipmentSlot)
+        {
+            variable.dropArea.OnDropHandler -= OnItemDropped;
+            variable.OnItemRemoved -= OnItemRemoved;
+        }
+        EventManager.ResetTokenHandlers -= Reset;
+    }
+
+    private void Reset()
+    {
+        foreach (var variable in equipmentSlot)
+        {
+            variable.Reset();
+        }
     }
 
     private static void OnItemRemoved(DraggableComponent obj)
     {
-        Debug.Log("Item Stats Removed " + obj.name);
+        EventManager.RemovedToken?.Invoke(obj);
     }
 
     private static void OnItemDropped(DraggableComponent obj)
     {
-            Debug.Log("Item Stats Added " + obj.name);
+        EventManager.AddedToken?.Invoke(obj);
     }
 }

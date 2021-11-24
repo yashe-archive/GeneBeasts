@@ -3,12 +3,12 @@
   "ability_slots": 2,
   "attribute_slots": 5,
   "attributes": {
-    "ATT": 35,
-    "DEF": 120,
-    "DEX": 100,
-    "HP": 100,
-    "SPD": 80,
-    "STA": 100
+    "ATT": 55,
+    "DEF": 60,
+    "DEX": 65,
+    "HP": 70,
+    "SPD": 75,
+    "STA": 80
   },
   "epoch": 1,
   "generation": 1,

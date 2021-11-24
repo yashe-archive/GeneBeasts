@@ -8,17 +8,17 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 	public event Action<PointerEventData> OnBeginDragHandler;
 	public event Action<PointerEventData> OnDragHandler;
 	public event Action<PointerEventData, bool> OnEndDragHandler;
-	public bool FollowCursor { get; set; } = true;
-	public Vector3 StartPosition;
-	public bool CanDrag { get; set; } = true;
+	private static bool FollowCursor => true;
+	public Vector3 startPosition;
+	private static bool CanDrag => true;
 
-	private RectTransform rectTransform;
-	private Canvas canvas;
+	private RectTransform _rectTransform;
+	private Canvas _canvas;
 	
 	private void Awake()
 	{
-		rectTransform = GetComponent<RectTransform>();
-		canvas = GetComponentInParent<Canvas>();
+		_rectTransform = GetComponent<RectTransform>();
+		_canvas = GetComponentInParent<Canvas>();
 	}
 
 	public void OnBeginDrag(PointerEventData eventData)
@@ -28,7 +28,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			return;
 		}
 
-		canvas.sortingOrder = 2;
+		_canvas.sortingOrder = 2;
 		OnBeginDragHandler?.Invoke(eventData);
 	}
 
@@ -43,7 +43,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 
 		if (FollowCursor)
 		{
-			rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
+			_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
 		}
 	}
 
@@ -69,7 +69,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			}
 		}
 
-		canvas.sortingOrder = 1;
+		_canvas.sortingOrder = 1;
 		if (dropArea != null)
 		{
 			if (dropArea.Accepts(this))
@@ -80,12 +80,12 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 			}
 		}
 
-		rectTransform.anchoredPosition = StartPosition;
+		_rectTransform.anchoredPosition = startPosition;
 		OnEndDragHandler?.Invoke(eventData, false);
 	}
 
 	public void OnInitializePotentialDrag(PointerEventData eventData)
 	{
-		StartPosition = rectTransform.anchoredPosition;
+		startPosition = _rectTransform.anchoredPosition;
 	}
 }

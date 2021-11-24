@@ -31,6 +31,7 @@ public class CryptoWalletManager : MonoBehaviour
         {
             if (walletAddress.text == "admin")
             {
+                walletScreen.SetActive(false);
                 walletWarning.text = "Logging you in!";
                 EventManager.SetupTeamSizeScreen?.Invoke();
             }

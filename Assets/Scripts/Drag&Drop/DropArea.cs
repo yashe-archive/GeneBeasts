@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class DropArea : MonoBehaviour
 {
-	public List<DropCondition> DropConditions = new List<DropCondition>();
+	public readonly List<DropCondition> DropConditions = new List<DropCondition>();
 	public event Action<DraggableComponent> OnDropHandler;
 
 	public bool Accepts(DraggableComponent draggable)

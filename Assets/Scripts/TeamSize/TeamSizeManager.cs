@@ -32,20 +32,22 @@ namespace TeamSize
             teamSizeContinue.onClick.RemoveAllListeners();
             teamSizeContinue.onClick.AddListener(delegate
             {
+                var limit = 3;
                 if (threePets.isOn)
                 {
-                    EventManager.SetTeamSize?.Invoke(3);
+                    limit = 3;
                 }
                 else if (sixPets.isOn)
                 {
-                    EventManager.SetTeamSize?.Invoke(6);
+                    limit = 6;
                 }
                 else if (ninePets.isOn)
                 {
-                    EventManager.SetTeamSize?.Invoke(9);
+                    limit = 9;
                 }
-
-                EventManager.SetupAvailableCryptoPetsScreen?.Invoke();
+    
+                teamSizeScreen.SetActive(false);
+                EventManager.SetupAvailableCryptoPetsScreen?.Invoke(limit);
             });
         
             teamSizeBack.onClick.RemoveAllListeners();

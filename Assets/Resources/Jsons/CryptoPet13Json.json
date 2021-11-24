@@ -4,11 +4,11 @@
   "attribute_slots": 5,
   "attributes": {
     "ATT": 35,
-    "DEF": 120,
-    "DEX": 100,
-    "HP": 100,
-    "SPD": 80,
-    "STA": 100
+    "DEF": 40,
+    "DEX": 45,
+    "HP": 50,
+    "SPD": 55,
+    "STA": 60
   },
   "epoch": 1,
   "generation": 1,

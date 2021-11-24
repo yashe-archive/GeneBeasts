@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +14,7 @@ public class AvailableCryptoPetsManager : MonoBehaviour
     public GameObject scrollViewContent;
     public Button availableContinue;
     public Button availableBack;
+    public TextMeshProUGUI warningText;
     
     
     private void OnEnable()
@@ -24,55 +26,68 @@ public class AvailableCryptoPetsManager : MonoBehaviour
         EventManager.SetupAvailableCryptoPetsScreen -= SetupAvailableCryptoPetsScreen;
     }
     
-    
-    private void SetupAvailableCryptoPetsScreen()
+
+    private Dictionary<string, Tuple<Sprite,CryptoPet>> _cryptoPetsSelected = new Dictionary<string, Tuple<Sprite,CryptoPet>>();
+    private void SetupAvailableCryptoPetsScreen(int limit)
     {
         availableCryptoPetsScreen.SetActive(true);
-        
+        _cryptoPetsLoaded = new Dictionary<string, Tuple<Sprite, CryptoPet>>();
         foreach (var asset in _cryptoPetAssets)
         {
             LoadAssetsFromResources(asset);
         }
+
+        foreach (Transform child in scrollViewContent.transform) {
+            Destroy(child.gameObject);
+        }
+
+        _cryptoPetsSelected = new Dictionary<string, Tuple<Sprite, CryptoPet>>();
         foreach (var cryptoPet in _cryptoPetsLoaded)
         {
             var cryptoPetSpawned = Instantiate(cryptoPetsPrefab, scrollViewContent.transform);
-            cryptoPetSpawned.GetComponent<Image>().sprite = cryptoPet.Value.Item1;
-
-           
+            cryptoPetSpawned.GetComponent<AvailableCryptoPet>().petImage.sprite = cryptoPet.Value.Item1;
             
-            //Get the current attributes from the 
-            //const float maxFillAmount = 360f;
-            // cryptoPetSpawned.GetComponent<Button>().onClick.AddListener(delegate
-            // {
-            //     SwitchSliderLoaded(attSlider);
-            //     SwitchSliderLoaded(defSlider);
-            //     SwitchSliderLoaded(dexSlider);
-            //     SwitchSliderLoaded(hpSlider);
-            //     SwitchSliderLoaded(spdSlider);
-            //     SwitchSliderLoaded(staSlider);
-            //     
-            //     
-            //     attSlider.slider.value = cryptoPet.Value.Item2.Attributes.Att/maxFillAmount;
-            //     SwitchSliderDynamic(attSlider);
-            //     attSlider.slider.value = cryptoPet.Value.Item2.Attributes.Att/maxFillAmount;
-            //     
-            //     defSlider.slider.value = cryptoPet.Value.Item2.Attributes.Def/maxFillAmount;
-            //     SwitchSliderDynamic(defSlider);
-            //     dexSlider.slider.value = cryptoPet.Value.Item2.Attributes.Dex/maxFillAmount;
-            //     SwitchSliderDynamic(dexSlider);
-            //     hpSlider.slider.value = cryptoPet.Value.Item2.Attributes.Hp/maxFillAmount;
-            //     SwitchSliderDynamic(hpSlider);
-            //     spdSlider.slider.value = cryptoPet.Value.Item2.Attributes.Spd/maxFillAmount;
-            //     SwitchSliderDynamic(spdSlider);
-            //     staSlider.slider.value = cryptoPet.Value.Item2.Attributes.Sta/maxFillAmount;
-            //     SwitchSliderDynamic(staSlider);
-            // });
-            
+            cryptoPetSpawned.GetComponent<Button>().onClick.RemoveAllListeners();
+            cryptoPetSpawned.GetComponent<Button>().onClick.AddListener(delegate
+            {
+                warningText.text = "";
+                if (_cryptoPetsSelected.ContainsKey(cryptoPet.Key))
+                {
+                  
+                    cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState.SetActive(false);
+                    cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState.SetActive(true);
+                    
+                    _cryptoPetsSelected.Remove(cryptoPet.Key);
+                }
+                else
+                {
+                    if (_cryptoPetsSelected.Count < limit)
+                    {
+                        cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState.SetActive(true);
+                        cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState.SetActive(false);
+                        
+                        _cryptoPetsSelected.Add(cryptoPet.Key, new Tuple<Sprite, CryptoPet>(cryptoPet.Value.Item1, cryptoPet.Value.Item2));
+                    }
+                    else
+                    {
+                        warningText.text = "Max Limit Reached";
+                    }
+                }
+            });
         }
         
         availableContinue.onClick.RemoveAllListeners();
         availableContinue.onClick.AddListener(delegate
         {
+            if (_cryptoPetsSelected.Count == limit)
+            {
+                availableCryptoPetsScreen.SetActive(false);
+                EventManager.SetupTeamBuilder?.Invoke(_cryptoPetsSelected);
+            }
+            else
+            {
+                warningText.text = "Please select " + limit + " CryptoPets to continue";
+            }
             
         });
         
@@ -102,7 +117,7 @@ public class AvailableCryptoPetsManager : MonoBehaviour
         "CryptoPet14"
     };
 
-    private readonly Dictionary<string, Tuple<Sprite,CryptoPet>> _cryptoPetsLoaded = new Dictionary<string, Tuple<Sprite,CryptoPet>>();
+    private Dictionary<string, Tuple<Sprite,CryptoPet>> _cryptoPetsLoaded = new Dictionary<string, Tuple<Sprite,CryptoPet>>();
 
 
     //Loading CryptoPets Json From Unity Resource Folder 
