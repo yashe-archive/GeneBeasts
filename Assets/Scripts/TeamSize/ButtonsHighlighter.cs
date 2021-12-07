@@ -12,12 +12,23 @@ public class ButtonsHighlighter : MonoBehaviour
     
     private void Start()
     {
-        toggle.onValueChanged.AddListener(delegate { SwitchToggle(toggle); });
+        //Clearing residual event listeners if any
+        toggle.onValueChanged.RemoveAllListeners();
+        
+        //Add event listener to all three team size buttons
+        toggle.onValueChanged.AddListener(
+            delegate
+            {
+                SwitchToggle(toggle);
+            });
+        
+        //Call first event in the Start to activate the default state
         SwitchToggle(toggle);
     }
 
     private void SwitchToggle(Toggle change)
     {
+        //Changing the button sprite and text color depending of the status of the toggle button
         if (change.isOn)
         {
             toggleImage.sprite = selected;

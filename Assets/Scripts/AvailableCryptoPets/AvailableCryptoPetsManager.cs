@@ -47,6 +47,8 @@ public class AvailableCryptoPetsManager : MonoBehaviour
             var cryptoPetSpawned = Instantiate(cryptoPetsPrefab, scrollViewContent.transform);
             cryptoPetSpawned.GetComponent<AvailableCryptoPet>().petImage.sprite = cryptoPet.Value.Item1;
             
+            
+            //Clearing residual event listeners if any
             cryptoPetSpawned.GetComponent<Button>().onClick.RemoveAllListeners();
             cryptoPetSpawned.GetComponent<Button>().onClick.AddListener(delegate
             {
@@ -76,6 +78,7 @@ public class AvailableCryptoPetsManager : MonoBehaviour
             });
         }
         
+        //Clearing residual event listeners if any
         availableContinue.onClick.RemoveAllListeners();
         availableContinue.onClick.AddListener(delegate
         {
@@ -91,6 +94,7 @@ public class AvailableCryptoPetsManager : MonoBehaviour
             
         });
         
+        //Clearing residual event listeners if any
         availableBack.onClick.RemoveAllListeners();
         availableBack.onClick.AddListener(delegate
         {

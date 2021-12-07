@@ -118,8 +118,8 @@ public class TeamBuilderManager : MonoBehaviour
         return slider.value;
     }
 
-    
-    public Dictionary<Token.Tokens, int> TokenValue = new Dictionary<Token.Tokens, int>
+
+    private readonly Dictionary<Token.Tokens, int> _tokenValue = new Dictionary<Token.Tokens, int>
     {
         {
             Token.Tokens.Health, 10
@@ -209,11 +209,11 @@ public class TeamBuilderManager : MonoBehaviour
         
         if (addValue)
         {
-            currentValue += TokenValue[Token.Tokens.Health];
+            currentValue += _tokenValue[Token.Tokens.Health];
         }
         else
         {
-            currentValue -= TokenValue[Token.Tokens.Health];
+            currentValue -= _tokenValue[Token.Tokens.Health];
         }
 
         SetSliderValue(slider, currentValue);
