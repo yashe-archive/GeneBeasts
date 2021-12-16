@@ -11,10 +11,10 @@ public class EventManager : MonoBehaviour
     public static Action SetupTeamSizeScreen;
     
     //Action Event to pass the selected number of size to available crypto pets screen
-    public static Action<int> SetupAvailableCryptoPetsScreen;
+    public static Action<int> SetupAvailableCryptoPetzScreen;
     
     //Action Event to  pass the selected pets to team builder screen 
-    public static Action<Dictionary<string, Tuple<Sprite, CryptoPet>>> SetupTeamBuilder;
+    public static Action<int, Dictionary<string, Tuple<Sprite, CryptoPet>>> SetupTeamBuilder;
     
     //Action Event to notify that a token is added
     public static Action<DraggableComponent> AddedToken;

@@ -12,7 +12,6 @@ public class CustomSlider : MonoBehaviour
 
     private void Awake()
     {
-        
         //Set the minimum and maximum slider values for all sliders
         slider.maxValue = 180;
         slider.minValue = 0;

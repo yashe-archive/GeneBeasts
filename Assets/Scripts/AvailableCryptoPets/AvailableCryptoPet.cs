@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class AvailableCryptoPet : MonoBehaviour
 {
-    public GameObject selectedState;
-    public GameObject normalState;
+    public Image selectedState;
+    public Image normalState;
     public Image petImage;
 }

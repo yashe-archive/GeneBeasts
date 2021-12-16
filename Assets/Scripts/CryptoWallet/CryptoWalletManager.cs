@@ -16,6 +16,7 @@ public class CryptoWalletManager : MonoBehaviour
     {
         EventManager.SetupWalletScreen += SetupWalletScreen;
         SetupWalletScreen();
+        
     }
     private void OnDisable()
     {
@@ -31,28 +32,16 @@ public class CryptoWalletManager : MonoBehaviour
         walletAddress.text = "";
         walletWarning.text = "";
         
+        
+        walletAddress.onSubmit.AddListener(CheckTheWalletAddress);
+        
         //Clearing residual event listeners if any
         walletContinue.onClick.RemoveAllListeners();
         walletContinue.onClick.AddListener(delegate
         {
             //Wallet address entered by the user is Checked here
             //For the demo address "CRYPTOPETZ" non-case-sensitive is used
-            
-            if (string.Equals(walletAddress.text, "CRYPTOPETZ", StringComparison.OrdinalIgnoreCase))
-            {
-                //Invoke event to setup team size screen
-                walletScreen.SetActive(false);
-                walletWarning.text = "Logging you in!";
-                
-                
-                EventManager.SetupTeamSizeScreen?.Invoke();
-            }
-            else
-            {
-                //Display warning text that the address entered is invalid
-                
-                walletWarning.text = "InValid Address";
-            }
+            CheckTheWalletAddress(walletAddress.text);
         });
         
         //Clearing residual event listeners if any
@@ -68,5 +57,26 @@ public class CryptoWalletManager : MonoBehaviour
             SceneManager.LoadScene(0, LoadSceneMode.Single);
         });
         
+    }
+
+    private void CheckTheWalletAddress(string walletAddressEntered)
+    {
+        if (walletAddress.wasCanceled)
+            return;
+        
+        if (string.Equals(walletAddress.text, "CRYPTOPETZ", StringComparison.OrdinalIgnoreCase))
+        {
+            //Invoke event to setup team size screen
+            walletScreen.SetActive(false);
+            walletWarning.text = "Logging you in!";
+            
+            EventManager.SetupTeamSizeScreen?.Invoke();
+        }
+        else
+        {
+            //Display warning text that the address entered is invalid
+                
+            walletWarning.text = "InValid Address";
+        }
     }
 }

@@ -17,6 +17,7 @@ public class TeamBuilderManager : MonoBehaviour
     public GameObject teamBuilderScreen;
     public GameObject teamPrefab;
     public GameObject scrollViewContent;
+    public Button teamBuilderBack;
     
 
     public List<RectTransform> tokens = new List<RectTransform>();
@@ -36,14 +37,14 @@ public class TeamBuilderManager : MonoBehaviour
     }
 
     private string _currentSelectedCryptoPet;
-    private void SetupTeamBuilderScreen(Dictionary<string, Tuple<Sprite, CryptoPet>> selectedCryptoPets)
+    private void SetupTeamBuilderScreen(int limit, Dictionary<string, Tuple<Sprite, CryptoPet>> selectedCryptoPetz)
     {
         teamBuilderScreen.SetActive(true);
         
         foreach (Transform child in scrollViewContent.transform) {
             Destroy(child.gameObject);
         }
-        foreach (var cryptoPet in selectedCryptoPets)
+        foreach (var cryptoPet in selectedCryptoPetz)
         {
             var cryptoPetSpawned = Instantiate(teamPrefab, scrollViewContent.transform);
             cryptoPetSpawned.GetComponent<Image>().sprite = cryptoPet.Value.Item1;
@@ -101,11 +102,23 @@ public class TeamBuilderManager : MonoBehaviour
                 SwitchSliderDynamic(staSlider);
                 SetSliderValue(staSlider.slider, cryptoPet.Value.Item2.Attributes.Sta);
             });
-            if (selectedCryptoPets.First().Key == cryptoPet.Key)
+            if (selectedCryptoPetz.First().Key == cryptoPet.Key)
             {
                 cryptoPetSpawned.GetComponent<Button>().onClick.Invoke();
             }
         }
+        
+        teamBuilderBack.onClick.RemoveAllListeners();
+        teamBuilderBack.onClick.AddListener(delegate
+        {
+            //Navigate back to Available Petz Screen
+                
+            //Turn off team builder screen
+            teamBuilderScreen.SetActive(false);
+                
+            //Invoke event to navigate back to Available Petz Screen
+            EventManager.SetupAvailableCryptoPetzScreen?.Invoke(limit);
+        });
         
     }
 

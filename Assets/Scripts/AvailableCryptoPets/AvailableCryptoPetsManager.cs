@@ -12,6 +12,7 @@ public class AvailableCryptoPetsManager : MonoBehaviour
     public GameObject availableCryptoPetsScreen;
     public GameObject cryptoPetsPrefab;
     public GameObject scrollViewContent;
+    public ScrollRect scrollViewRect;
     public Button availableContinue;
     public Button availableBack;
     public TextMeshProUGUI warningText;
@@ -19,11 +20,11 @@ public class AvailableCryptoPetsManager : MonoBehaviour
     
     private void OnEnable()
     {
-        EventManager.SetupAvailableCryptoPetsScreen += SetupAvailableCryptoPetsScreen;
+        EventManager.SetupAvailableCryptoPetzScreen += SetupAvailableCryptoPetsScreen;
     }
     private void OnDisable()
     {
-        EventManager.SetupAvailableCryptoPetsScreen -= SetupAvailableCryptoPetsScreen;
+        EventManager.SetupAvailableCryptoPetzScreen -= SetupAvailableCryptoPetsScreen;
     }
     
 
@@ -32,6 +33,7 @@ public class AvailableCryptoPetsManager : MonoBehaviour
     {
         availableCryptoPetsScreen.SetActive(true);
         _cryptoPetsLoaded = new Dictionary<string, Tuple<Sprite, CryptoPet>>();
+        warningText.text = "";
         foreach (var asset in _cryptoPetAssets)
         {
             LoadAssetsFromResources(asset);
@@ -41,12 +43,16 @@ public class AvailableCryptoPetsManager : MonoBehaviour
             Destroy(child.gameObject);
         }
 
+        scrollViewRect.verticalNormalizedPosition = 1f;
+
         _cryptoPetsSelected = new Dictionary<string, Tuple<Sprite, CryptoPet>>();
         foreach (var cryptoPet in _cryptoPetsLoaded)
         {
             var cryptoPetSpawned = Instantiate(cryptoPetsPrefab, scrollViewContent.transform);
             cryptoPetSpawned.GetComponent<AvailableCryptoPet>().petImage.sprite = cryptoPet.Value.Item1;
             
+            // cryptoPetSpawned.GetComponent<Button>().targetGraphic =
+            //     cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState;
             
             //Clearing residual event listeners if any
             cryptoPetSpawned.GetComponent<Button>().onClick.RemoveAllListeners();
@@ -56,8 +62,11 @@ public class AvailableCryptoPetsManager : MonoBehaviour
                 if (_cryptoPetsSelected.ContainsKey(cryptoPet.Key))
                 {
                   
-                    cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState.SetActive(false);
-                    cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState.SetActive(true);
+                    cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState.gameObject.SetActive(false);
+                    cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState.gameObject.SetActive(true);
+
+                    // cryptoPetSpawned.GetComponent<Button>().targetGraphic =
+                    //     cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState;
                     
                     _cryptoPetsSelected.Remove(cryptoPet.Key);
                 }
@@ -65,8 +74,11 @@ public class AvailableCryptoPetsManager : MonoBehaviour
                 {
                     if (_cryptoPetsSelected.Count < limit)
                     {
-                        cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState.SetActive(true);
-                        cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState.SetActive(false);
+                        cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState.gameObject.SetActive(true);
+                        cryptoPetSpawned.GetComponent<AvailableCryptoPet>().normalState.gameObject.SetActive(false);
+                        
+                        // cryptoPetSpawned.GetComponent<Button>().targetGraphic =
+                        //     cryptoPetSpawned.GetComponent<AvailableCryptoPet>().selectedState;
                         
                         _cryptoPetsSelected.Add(cryptoPet.Key, new Tuple<Sprite, CryptoPet>(cryptoPet.Value.Item1, cryptoPet.Value.Item2));
                     }
@@ -85,11 +97,11 @@ public class AvailableCryptoPetsManager : MonoBehaviour
             if (_cryptoPetsSelected.Count == limit)
             {
                 availableCryptoPetsScreen.SetActive(false);
-                EventManager.SetupTeamBuilder?.Invoke(_cryptoPetsSelected);
+                EventManager.SetupTeamBuilder?.Invoke(limit, _cryptoPetsSelected);
             }
             else
             {
-                warningText.text = "Please select " + limit + " CryptoPets to continue";
+                warningText.text = "Please select " + limit + " CryptoPetz to continue";
             }
             
         });

@@ -59,7 +59,7 @@ namespace TeamSize
                 teamSizeScreen.SetActive(false);
                 
                 //Invoke event to setup Available Crypto Pets screen with selected limit as parameter
-                EventManager.SetupAvailableCryptoPetsScreen?.Invoke(limit);
+                EventManager.SetupAvailableCryptoPetzScreen?.Invoke(limit);
             });
         
             //Clearing residual event listeners if any
