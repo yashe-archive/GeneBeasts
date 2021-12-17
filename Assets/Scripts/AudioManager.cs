@@ -45,6 +45,7 @@ public class AudioManager : MonoBehaviour
         AudioConfig();
     }
 
+    
     private void AudioConfig()
     {
         
@@ -61,11 +62,6 @@ public class AudioManager : MonoBehaviour
             _audioMute = !_audioMute;
             audioSource.mute = _audioMute;
             muteImage.SetActive(_audioMute);
-
-            if (_audioMute)
-            {
-                volumeControl.onClick.Invoke();
-            }
         });
         
         

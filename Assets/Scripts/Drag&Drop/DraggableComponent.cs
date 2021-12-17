@@ -3,17 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
+
 {
 	public event Action<PointerEventData> OnBeginDragHandler;
-	public event Action<PointerEventData> OnDragHandler;
 	public event Action<PointerEventData, bool> OnEndDragHandler;
 	private static bool FollowCursor => true;
+	
 	public Vector3 startPosition;
 	private static bool CanDrag => true;
 
 	private RectTransform _rectTransform;
 	private Canvas _canvas;
+
+	public EquipmentSlot currentSlot;
+	
 	
 	private void Awake()
 	{
@@ -27,7 +31,6 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			return;
 		}
-
 		_canvas.sortingOrder = 2;
 		OnBeginDragHandler?.Invoke(eventData);
 	}
@@ -38,8 +41,6 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			return;
 		}
-
-		OnDragHandler?.Invoke(eventData);
 
 		if (FollowCursor)
 		{
@@ -74,7 +75,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			if (dropArea.Accepts(this))
 			{
-				dropArea.Drop(this);
+				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
 				OnEndDragHandler?.Invoke(eventData, true);
 				return;
 			}
@@ -83,9 +84,22 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		_rectTransform.anchoredPosition = startPosition;
 		OnEndDragHandler?.Invoke(eventData, false);
 	}
+	
 
 	public void OnInitializePotentialDrag(PointerEventData eventData)
 	{
 		startPosition = _rectTransform.anchoredPosition;
 	}
+
+	public void OnPointerClick(PointerEventData eventData)
+	{
+		var clickCount = eventData.clickCount;
+
+		if (clickCount == 2)
+		{
+			EventManager.AddTokenToAttributes(this);
+		}
+	}
+	
+	
 }

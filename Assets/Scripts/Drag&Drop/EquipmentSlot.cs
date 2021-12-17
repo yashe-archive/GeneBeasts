@@ -4,12 +4,14 @@ using UnityEngine.EventSystems;
 
 public class EquipmentSlot : MonoBehaviour
 {
-	[HideInInspector]
+	
 	public DropArea dropArea;
 
-	private DraggableComponent _currentItem;
+	public DraggableComponent currentItem;
 
 	private DisableDropCondition _disableDropCondition;
+
+	public TeamBuilderManager.SlotType slotType;
 	
 	public event Action<DraggableComponent> OnItemRemoved;
 
@@ -17,53 +19,71 @@ public class EquipmentSlot : MonoBehaviour
 	{
 		dropArea = GetComponent<DropArea>() ?? gameObject.AddComponent<DropArea>();
 		dropArea.OnDropHandler += OnItemDropped;
+		dropArea.OnDropClickHandler += OnItemDroppedClicked;
 		_disableDropCondition = new DisableDropCondition();
-	}
-
-	public void Initialize(DraggableComponent currentItem)
-	{
-		if (currentItem == null)
+		if (slotType == TeamBuilderManager.SlotType.TokenSlot)
 		{
-			Debug.LogError("Tried to initialize the slot with an null item!");
-			return;
+			dropArea.DropConditions.Add(_disableDropCondition);
 		}
-
-		OnItemDropped(currentItem);
 	}
+	
 
-	private void OnItemDropped(DraggableComponent draggable)
+	private void OnItemDropped(DraggableComponent draggable, EquipmentSlot slot)
 	{
 		draggable.transform.position = transform.position;
-		_currentItem = draggable;
+		currentItem = draggable;
+		draggable.currentSlot = slot;
 		dropArea.DropConditions.Add(_disableDropCondition);
 		draggable.OnBeginDragHandler += CurrentItemOnBeginDrag;
+	}
+
+	private void OnItemDroppedClicked(DraggableComponent draggable, EquipmentSlot slot)
+	{
+		draggable.transform.position = transform.position;
+		currentItem = draggable;
+		draggable.currentSlot = slot;
+		dropArea.DropConditions.Add(_disableDropCondition);
 	}
 
 	//Current item is being dragged so we listen for the EndDrag event
 	private void CurrentItemOnBeginDrag(PointerEventData eventData)
 	{
-		_currentItem.OnEndDragHandler += CurrentItemEndDragHandler;
+		currentItem.OnEndDragHandler += CurrentItemEndDragHandler;
 	}
 
 	private void CurrentItemEndDragHandler(PointerEventData eventData, bool dropped)
 	{
-		_currentItem.OnEndDragHandler -= CurrentItemEndDragHandler;
+		currentItem.OnEndDragHandler -= CurrentItemEndDragHandler;
 
 		if (!dropped)
 		{
 			return;
 		}
-		OnItemRemoved?.Invoke(_currentItem);
+		OnItemRemoved?.Invoke(currentItem);
 		dropArea.DropConditions.Remove(_disableDropCondition); //We dropped the component in another slot so we can remove the DisableDropCondition
-		_currentItem.OnBeginDragHandler -= CurrentItemOnBeginDrag; //We make sure to remove this listener as the item is no longer in this slot
-		_currentItem = null; //We no longer have an item in this slot, so we remove the reference
+		currentItem.OnBeginDragHandler -= CurrentItemOnBeginDrag; //We make sure to remove this listener as the item is no longer in this slot
+		currentItem = null;
+	}
+	public void CurrentItemClickRemove(bool hardRemove)
+	{
+		if (hardRemove)
+		{
+			OnItemRemoved?.Invoke(currentItem);
+		}
+
+		dropArea.DropConditions.Remove(_disableDropCondition); //We dropped the component in another slot so we can remove the DisableDropCondition
+		currentItem = null;
 	}
 
+	
 	public void Reset()
 	{
 		dropArea.DropConditions.Remove(_disableDropCondition);
-		if (_currentItem == null) return;
-		_currentItem.OnBeginDragHandler -= CurrentItemOnBeginDrag;
-		_currentItem = null;
+		if (currentItem == null) 
+			return;
+		currentItem.OnBeginDragHandler -= CurrentItemOnBeginDrag;
+		currentItem = null;
 	}
+	  
 }
+

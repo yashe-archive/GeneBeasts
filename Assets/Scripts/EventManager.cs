@@ -17,11 +17,15 @@ public class EventManager : MonoBehaviour
     public static Action<int, Dictionary<string, Tuple<Sprite, CryptoPet>>> SetupTeamBuilder;
     
     //Action Event to notify that a token is added
-    public static Action<DraggableComponent> AddedToken;
+    public static Action<DraggableComponent, EquipmentSlot> AddedToken;
     
     //Action Event to notify that a token is removed
     public static Action<DraggableComponent> RemovedToken;
     
     //Action Event to reset tokens
-    public static Action ResetTokenHandlers;
+    public static Action<Dictionary<DraggableComponent,EquipmentSlot>> FillIntoAttributeSlots;
+
+    public static Action ResetTokensAndAttributeSlots;
+
+    public static Action<DraggableComponent> AddTokenToAttributes;
 }

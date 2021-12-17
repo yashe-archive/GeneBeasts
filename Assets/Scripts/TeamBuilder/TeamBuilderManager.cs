@@ -18,11 +18,15 @@ public class TeamBuilderManager : MonoBehaviour
     public GameObject teamPrefab;
     public GameObject scrollViewContent;
     public Button teamBuilderBack;
+
+    public DraggableComponent token;
     
 
-    public List<RectTransform> tokens = new List<RectTransform>();
-   
-    
+    public List<DraggableComponent> tokens;
+    public List<EquipmentSlot> tokenSlots;
+    public Dictionary<string, Dictionary<DraggableComponent,EquipmentSlot>> cryptoPetsEquipedToken;
+
+
     private void OnEnable()
     {
         EventManager.SetupTeamBuilder += SetupTeamBuilderScreen;
@@ -44,19 +48,27 @@ public class TeamBuilderManager : MonoBehaviour
         foreach (Transform child in scrollViewContent.transform) {
             Destroy(child.gameObject);
         }
+
+        cryptoPetsEquipedToken = new Dictionary<string, Dictionary<DraggableComponent,EquipmentSlot>>();
+        
         foreach (var cryptoPet in selectedCryptoPetz)
         {
             var cryptoPetSpawned = Instantiate(teamPrefab, scrollViewContent.transform);
             cryptoPetSpawned.GetComponent<Image>().sprite = cryptoPet.Value.Item1;
             //Get the current attributes from the 
-          
+            cryptoPetsEquipedToken.Add(cryptoPet.Key, new Dictionary<DraggableComponent, EquipmentSlot>());
+           
+            
             cryptoPetSpawned.GetComponent<Button>().onClick.AddListener(delegate
             {
-                if (_currentSelectedCryptoPet == cryptoPet.Key) return;
+                if (_currentSelectedCryptoPet == cryptoPet.Key)
+                {
+                    return;
+                }
                 _currentSelectedCryptoPet = cryptoPet.Key;
-                ResetTokenPositions();
+               
                 chosenPet.sprite = cryptoPet.Value.Item1;
-
+                ResetTokenPositions();
                 //Fill Att Slider
                 SwitchSliderLoaded(attSlider);
                 SetSliderValue(attSlider.slider, cryptoPet.Value.Item2.Attributes.Att);
@@ -101,6 +113,8 @@ public class TeamBuilderManager : MonoBehaviour
                     
                 SwitchSliderDynamic(staSlider);
                 SetSliderValue(staSlider.slider, cryptoPet.Value.Item2.Attributes.Sta);
+                EquipTokens();
+             
             });
             if (selectedCryptoPetz.First().Key == cryptoPet.Key)
             {
@@ -172,17 +186,29 @@ public class TeamBuilderManager : MonoBehaviour
     };
     private void OnItemRemoved(DraggableComponent obj)
     {
+        Debug.LogError(_currentSelectedCryptoPet);
+        if (cryptoPetsEquipedToken[_currentSelectedCryptoPet].ContainsKey(obj));
+        {
+            cryptoPetsEquipedToken[_currentSelectedCryptoPet].Remove(obj);
+        }
+
+        Debug.LogError("REMOVED + " +  cryptoPetsEquipedToken[_currentSelectedCryptoPet].Count);
         AddRemoveValuesFromSliders(obj.GetComponent<Token>().currentToken, false);
     }
 
-    private void OnItemDropped(DraggableComponent obj)
+    private void OnItemDropped(DraggableComponent obj, EquipmentSlot slot)
     {
+        if (!cryptoPetsEquipedToken[_currentSelectedCryptoPet].ContainsKey(obj))
+        {
+            cryptoPetsEquipedToken[_currentSelectedCryptoPet].Add(obj,slot);
+        }
+        Debug.LogError("DROPPED + " +  cryptoPetsEquipedToken[_currentSelectedCryptoPet].Count);
         AddRemoveValuesFromSliders(obj.GetComponent<Token>().currentToken, true);
     }
 
-    private void AddRemoveValuesFromSliders(Token.Tokens token, bool addValue)
+    private void AddRemoveValuesFromSliders(Token.Tokens tokenObj, bool addValue)
     {
-        switch (token)
+        switch (tokenObj)
         {
             case Token.Tokens.Health:
                 AddRemoveValues(hpSlider.slider, addValue);
@@ -212,7 +238,7 @@ public class TeamBuilderManager : MonoBehaviour
                 AddRemoveValues(staSlider.slider, addValue);
                 break;
             default:
-                throw new ArgumentOutOfRangeException(nameof(token), token, null);
+                throw new ArgumentOutOfRangeException(nameof(tokenObj), tokenObj, null);
         }
     }
 
@@ -234,11 +260,51 @@ public class TeamBuilderManager : MonoBehaviour
 
     private void ResetTokenPositions()
     {
-        foreach (var token in tokens)
+        foreach (var obj in tokens)
         {
-            token.localPosition = new Vector3(0, 0, 0);
+            obj.GetComponent<RectTransform>().localPosition = new Vector3(0, 0, 0);
         }
-        EventManager.ResetTokenHandlers?.Invoke();
+        EventManager.ResetTokensAndAttributeSlots?.Invoke();
+        
+        for (var i = 0; i < tokens.Count; i++)
+        {
+            tokens[i].currentSlot = tokenSlots[i];
+                    
+        }
+        for (var i = 0; i < tokenSlots.Count; i++)
+        {
+            tokenSlots[i].currentItem = tokens[i];
+        }
+
+        foreach (var obj in tokens)
+        {
+            obj.gameObject.SetActive(true);
+        }
+
+        foreach (var obj in tokens)
+        {
+            foreach (var keyValuePair in cryptoPetsEquipedToken)
+            {
+                if (keyValuePair.Key != _currentSelectedCryptoPet)
+                {
+                    if (keyValuePair.Value.ContainsKey(obj))
+                    {
+                        obj.gameObject.SetActive(false);
+                    }
+                }
+            }
+            
+        }
+        
+        
+    }
+    private void EquipTokens()
+    {
+        Debug.LogError("A");
+        var dict = cryptoPetsEquipedToken[_currentSelectedCryptoPet].
+            ToDictionary( t => t.Key, t => t.Value );
+       
+        EventManager.FillIntoAttributeSlots?.Invoke(dict);
     }
     private static void SwitchSliderDynamic(CustomSlider customSlider)
     {
@@ -249,5 +315,21 @@ public class TeamBuilderManager : MonoBehaviour
     private static void SwitchSliderLoaded(CustomSlider customSlider)
     {
         customSlider.slider.fillRect = customSlider.loadedAttributes;
+    }
+    public enum SlotType 
+    {    
+        TokenSlot = 0, 
+        AttributeSlot = 1
+    }
+
+    public enum AttributeSlots
+    {
+        AttSlot0 = 0,
+        AttSlot1 = 1,
+        AttSlot2 = 2,
+        AttSlot3 = 3,
+        AttSlot4 = 4,
+        AttSlot5 = 5,
+        AttSlot6 = 6
     }
 }
