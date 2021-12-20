@@ -54,10 +54,11 @@ public class OnDropChangeStats : MonoBehaviour
             {
                 foreach (var variable in equipmentSlot)
                 { 
-                    if (variable.dropArea.Accepts(obj.Key)  && obj.Value == variable)
+                    if (variable.dropArea.Accepts(obj.Key)  && obj.Value == variable && variable.currentItem == null)
                     {
                         obj.Key.currentSlot.CurrentItemClickRemove(false);
                         variable.dropArea.DropClicked(obj.Key, variable);
+                        obj.Key.transform.SetParent(variable.transform);
                         break;
                     }
                 }
@@ -66,10 +67,11 @@ public class OnDropChangeStats : MonoBehaviour
             {
                 foreach (var variable in originalSlots)
                 {
-                    if (variable.dropArea.Accepts(obj.Key) && obj.Value == variable)
+                    if (variable.dropArea.Accepts(obj.Key) && obj.Value == variable && variable.currentItem == null)
                     {
                         obj.Key.currentSlot.CurrentItemClickRemove(false);
                         variable.dropArea.DropClicked(obj.Key, variable);
+                        obj.Key.transform.SetParent(variable.transform);
                         break;
                     }
                 }
@@ -93,13 +95,11 @@ public class OnDropChangeStats : MonoBehaviour
 
     private static void OnItemRemoved(DraggableComponent obj)
     {
-        Debug.LogError("REMOVE");
         EventManager.RemovedToken?.Invoke(obj);
     }
 
     private static void OnItemDropped(DraggableComponent obj, EquipmentSlot slot)
     {
-        Debug.LogError("DROPPED");
         EventManager.AddedToken?.Invoke(obj,slot);
     }
     
@@ -109,10 +109,11 @@ public class OnDropChangeStats : MonoBehaviour
         {
             foreach (var variable in equipmentSlot)
             {
-                if (variable.dropArea.Accepts(obj))
+                if (variable.dropArea.Accepts(obj) && variable.currentItem == null)
                 {
                     obj.currentSlot.CurrentItemClickRemove(true);
                     variable.dropArea.DropClicked(obj,variable);
+                    obj.transform.SetParent(variable.transform);
                     break;
                 }
             }
@@ -121,10 +122,11 @@ public class OnDropChangeStats : MonoBehaviour
         {
             foreach (var variable in originalSlots)
             {
-                if (variable.dropArea.Accepts(obj))
+                if (variable.dropArea.Accepts(obj) && variable.currentItem == null)
                 {
                     obj.currentSlot.CurrentItemClickRemove(true);
                     variable.dropArea.DropClicked(obj, variable);
+                    obj.transform.SetParent(variable.transform);
                     break;
                 }
             }

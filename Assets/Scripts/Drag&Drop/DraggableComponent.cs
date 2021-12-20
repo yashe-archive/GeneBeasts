@@ -9,6 +9,8 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 	public event Action<PointerEventData> OnBeginDragHandler;
 	public event Action<PointerEventData, bool> OnEndDragHandler;
 	private static bool FollowCursor => true;
+
+	public TeamBuilderManager.Tokens tokenType;
 	
 	public Vector3 startPosition;
 	private static bool CanDrag => true;
@@ -73,10 +75,11 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		_canvas.sortingOrder = 1;
 		if (dropArea != null)
 		{
-			if (dropArea.Accepts(this))
+			if (dropArea.Accepts(this) && dropArea.GetComponent<EquipmentSlot>().currentItem == null)
 			{
 				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
 				OnEndDragHandler?.Invoke(eventData, true);
+				transform.SetParent(dropArea.transform);
 				return;
 			}
 		}

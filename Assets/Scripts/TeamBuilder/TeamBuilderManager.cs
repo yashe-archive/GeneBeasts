@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,8 +20,6 @@ public class TeamBuilderManager : MonoBehaviour
     public GameObject scrollViewContent;
     public Button teamBuilderBack;
 
-    public DraggableComponent token;
-    
 
     public List<DraggableComponent> tokens;
     public List<EquipmentSlot> tokenSlots;
@@ -146,54 +145,66 @@ public class TeamBuilderManager : MonoBehaviour
     }
 
 
-    private readonly Dictionary<Token.Tokens, int> _tokenValue = new Dictionary<Token.Tokens, int>
+    private readonly Dictionary<Tokens, int> _tokenValue = new Dictionary<Tokens, int>
     {
         {
-            Token.Tokens.Health, 10
+            Tokens.Health, 10
         },
 
         {
-            Token.Tokens.AttackBronze, 12
+            Tokens.AttackBronze, 12
         },
         {
-            Token.Tokens.AttackGold, 14
-        },
-
-        {
-            Token.Tokens.DefenseBronze, 16
-        },
-        {
-            Token.Tokens.DefenseSilver, 18
+            Tokens.AttackGold, 14
         },
 
         {
-            Token.Tokens.DexterityBronze, 20
+            Tokens.DefenseBronze, 16
+        },
+        {
+            Tokens.DefenseSilver, 18
         },
 
         {
-            Token.Tokens.SpeedBronze, 22
-        },
-        {
-            Token.Tokens.SpeedGold, 24
+            Tokens.DexterityBronze, 20
         },
 
         {
-            Token.Tokens.StaminaBronze, 26
+            Tokens.SpeedBronze, 22
         },
         {
-            Token.Tokens.StaminaSilver, 28
+            Tokens.SpeedGold, 24
+        },
+
+        {
+            Tokens.StaminaBronze, 26
+        },
+        {
+            Tokens.StaminaSilver, 28
+        }
+        ,
+        {
+            Tokens.AttackSilver, 15
+        }
+        ,
+        {
+            Tokens.DefenseSilver2, 20
+        }
+        ,
+        {
+            Tokens.HealthSilver, 25
+        },
+        {
+            Tokens.StaminaSilver2, 28
         }
     };
     private void OnItemRemoved(DraggableComponent obj)
     {
-        Debug.LogError(_currentSelectedCryptoPet);
-        if (cryptoPetsEquipedToken[_currentSelectedCryptoPet].ContainsKey(obj));
+        if (cryptoPetsEquipedToken[_currentSelectedCryptoPet].ContainsKey(obj))
         {
             cryptoPetsEquipedToken[_currentSelectedCryptoPet].Remove(obj);
         }
-
-        Debug.LogError("REMOVED + " +  cryptoPetsEquipedToken[_currentSelectedCryptoPet].Count);
-        AddRemoveValuesFromSliders(obj.GetComponent<Token>().currentToken, false);
+        AddRemoveValuesFromSliders(obj.GetComponent<DraggableComponent>().tokenType, false);
     }
 
     private void OnItemDropped(DraggableComponent obj, EquipmentSlot slot)
@@ -202,39 +213,42 @@ public class TeamBuilderManager : MonoBehaviour
         {
             cryptoPetsEquipedToken[_currentSelectedCryptoPet].Add(obj,slot);
         }
-        Debug.LogError("DROPPED + " +  cryptoPetsEquipedToken[_currentSelectedCryptoPet].Count);
-        AddRemoveValuesFromSliders(obj.GetComponent<Token>().currentToken, true);
+        AddRemoveValuesFromSliders(obj.GetComponent<DraggableComponent>().tokenType, true);
     }
 
-    private void AddRemoveValuesFromSliders(Token.Tokens tokenObj, bool addValue)
+    private void AddRemoveValuesFromSliders(Tokens tokenObj, bool addValue)
     {
         switch (tokenObj)
         {
-            case Token.Tokens.Health:
+            case Tokens.HealthSilver:
+            case Tokens.Health:
                 AddRemoveValues(hpSlider.slider, addValue);
                 break;
-                
-            case Token.Tokens.AttackBronze:
-            case Token.Tokens.AttackGold:
+            
+            case Tokens.AttackSilver:
+            case Tokens.AttackBronze:
+            case Tokens.AttackGold:
                 AddRemoveValues(attSlider.slider, addValue);
                 break;
             
-            case Token.Tokens.DefenseBronze:
-            case Token.Tokens.DefenseSilver:
+            case Tokens.DefenseSilver2:
+            case Tokens.DefenseBronze:
+            case Tokens.DefenseSilver:
                 AddRemoveValues(defSlider.slider, addValue);
                 break;
             
-            case Token.Tokens.DexterityBronze:
+            case Tokens.DexterityBronze:
                 AddRemoveValues(dexSlider.slider, addValue);
                 break;
             
-            case Token.Tokens.SpeedBronze:
-            case Token.Tokens.SpeedGold:
+            case Tokens.SpeedBronze:
+            case Tokens.SpeedGold:
                 AddRemoveValues(spdSlider.slider, addValue);
                 break;
             
-            case Token.Tokens.StaminaBronze:
-            case Token.Tokens.StaminaSilver:
+            case Tokens.StaminaSilver2:
+            case Tokens.StaminaBronze:
+            case Tokens.StaminaSilver:
                 AddRemoveValues(staSlider.slider, addValue);
                 break;
             default:
@@ -248,11 +262,11 @@ public class TeamBuilderManager : MonoBehaviour
         
         if (addValue)
         {
-            currentValue += _tokenValue[Token.Tokens.Health];
+            currentValue += _tokenValue[Tokens.Health];
         }
         else
         {
-            currentValue -= _tokenValue[Token.Tokens.Health];
+            currentValue -= _tokenValue[Tokens.Health];
         }
 
         SetSliderValue(slider, currentValue);
@@ -300,7 +314,6 @@ public class TeamBuilderManager : MonoBehaviour
     }
     private void EquipTokens()
     {
-        Debug.LogError("A");
         var dict = cryptoPetsEquipedToken[_currentSelectedCryptoPet].
             ToDictionary( t => t.Key, t => t.Value );
        
@@ -331,5 +344,60 @@ public class TeamBuilderManager : MonoBehaviour
         AttSlot4 = 4,
         AttSlot5 = 5,
         AttSlot6 = 6
+    }
+    public enum Tokens{
+        Health,
+        StaminaSilver,
+        DefenseSilver,
+        AttackGold,
+        SpeedGold,
+        AttackBronze,
+        SpeedBronze,
+        StaminaBronze,
+        DefenseBronze,
+        DexterityBronze,
+        AttackSilver,
+        DefenseSilver2,
+        HealthSilver,
+        StaminaSilver2
+    }
+    
+    
+    public TMP_InputField inputField;
+    public bool showTilesWhenNoTagFound;
+    private void Start ()
+    {
+        inputField.onEndEdit.AddListener(Search);
+    }
+
+    private void Search(string inputFieldString)
+    {
+        GridReset(tokenSlots,true);
+        
+        //For Tags linked with Game Objects
+        RearrangeGrid(inputFieldString.ToLower());
+    }
+
+    private static void GridReset(IEnumerable<EquipmentSlot> tileList, bool state)
+    {
+        foreach (var tile in tileList)
+        {
+            tile.gameObject.SetActive(state);
+        }
+    }
+
+    private void RearrangeGrid(string searchTag)
+    {
+        var visibleTiles = tokenSlots.Where(variable => searchTag == variable.currentItem.tokenType.ToString().ToLower()).ToList();
+        var tempTileList = visibleTiles.ToList();
+        var hiddenTiles = tokenSlots.Except(tempTileList).ToList();
+        if (!showTilesWhenNoTagFound)
+        {
+            GridReset(hiddenTiles,false);
+        }
+        foreach (var tile in tempTileList)
+        {
+            tile.transform.SetSiblingIndex(0);
+        }
     }
 }
