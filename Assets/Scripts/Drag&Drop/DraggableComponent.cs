@@ -35,7 +35,6 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		}
 		_canvas.sortingOrder = 2;
 		OnBeginDragHandler?.Invoke(eventData);
-		Debug.LogError("BEGIN");
 	}
 
 	public void OnDrag(PointerEventData eventData)
@@ -75,7 +74,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		_canvas.sortingOrder = 1;
 		if (dropArea != null)
 		{
-			if (dropArea.Accepts(this) && dropArea.GetComponent<EquipmentSlot>().currentItem == null)
+			if (dropArea.Accepts(this))
 			{
 				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
 				OnEndDragHandler?.Invoke(eventData, true);

@@ -24,7 +24,17 @@ public class EquipmentSlot : MonoBehaviour
 		if (slotType == TeamBuilderManager.SlotType.TokenSlot)
 		{
 			dropArea.DropConditions.Add(_disableDropCondition);
+			Initialize(transform.GetChild(0).GetComponent<DraggableComponent>());
 		}
+	}
+	public void Initialize(DraggableComponent currentItemParameter)
+	{
+		if (currentItemParameter == null)
+		{
+			Debug.LogError("Tried to initialize the slot with an null item!");
+			return;
+		}
+		OnItemDropped(currentItemParameter,this);
 	}
 	
 
@@ -32,11 +42,16 @@ public class EquipmentSlot : MonoBehaviour
 	{
 		draggable.transform.position = transform.position;
 		currentItem = draggable;
-		draggable.currentSlot.currentItem = null;
+		if (draggable != null && draggable.currentSlot != null)
+		{
+			draggable.currentSlot.currentItem = null;
+			draggable.currentSlot.dropArea.DropConditions.Remove(_disableDropCondition);
+		}
+		OnItemRemoved?.Invoke(currentItem);
 		draggable.currentSlot = slot;
 		dropArea.DropConditions.Add(_disableDropCondition);
 		draggable.OnBeginDragHandler += CurrentItemOnBeginDrag;
-		Debug.LogError("BEGIN DRAG");
+		
 	}
 
 	private void OnItemDroppedClicked(DraggableComponent draggable, EquipmentSlot slot)
@@ -59,16 +74,23 @@ public class EquipmentSlot : MonoBehaviour
 
 	private void CurrentItemEndDragHandler(PointerEventData eventData, bool dropped)
 	{
-		currentItem.OnEndDragHandler -= CurrentItemEndDragHandler;
+		if (currentItem != null)
+		{
+			currentItem.OnEndDragHandler -= CurrentItemEndDragHandler;
+		}
 
 		if (!dropped)
 		{
 			return;
 		}
-		OnItemRemoved?.Invoke(currentItem);
+		
 		dropArea.DropConditions.Remove(_disableDropCondition); //We dropped the component in another slot so we can remove the DisableDropCondition
-		currentItem.OnBeginDragHandler -= CurrentItemOnBeginDrag; //We make sure to remove this listener as the item is no longer in this slot
-		currentItem = null;
+		if (currentItem != null)
+		{
+			currentItem.OnBeginDragHandler -=
+				CurrentItemOnBeginDrag; //We make sure to remove this listener as the item is no longer in this slot
+			currentItem = null;
+		}
 	}
 	public void CurrentItemClickRemove(bool hardRemove)
 	{

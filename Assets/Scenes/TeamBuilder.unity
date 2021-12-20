@@ -3286,8 +3286,9 @@ MonoBehaviour:
   chosenPet: {fileID: 2128602326}
   teamBuilderScreen: {fileID: 10244706}
   teamPrefab: {fileID: 6943345413463812906, guid: f073bd4dcfd6e4d3aa7fcbd573bac77b, type: 3}
-  scrollViewContent: {fileID: 2128545145}
+  teamScrollViewContent: {fileID: 2128545145}
   teamBuilderBack: {fileID: 799708983}
+  tokenScrollViewContent: {fileID: 6945294494117281703}
   tokens:
   - {fileID: 6945294492821229898}
   - {fileID: 6945294492652764358}
@@ -4603,6 +4604,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 654790734}
+  - component: {fileID: 654790735}
+  - component: {fileID: 654790736}
   m_Layer: 5
   m_Name: Team
   m_TagString: Untagged
@@ -4628,9 +4631,47 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 30, y: 25}
+  m_AnchoredPosition: {x: 25.2, y: 25}
   m_SizeDelta: {x: 234.29352, y: 114.36481}
   m_Pivot: {x: 0, y: 0}
+--- !u!223 &654790735
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654790733}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 3
+  m_TargetDisplay: 0
+--- !u!114 &654790736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654790733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -11179,6 +11220,7 @@ GameObject:
   - component: {fileID: 6945294492368471553}
   - component: {fileID: 6945294492368471552}
   - component: {fileID: 6945294492368471559}
+  - component: {fileID: 6945294492368471558}
   m_Layer: 5
   m_Name: StaminaTokenSliver2
   m_TagString: Untagged
@@ -11205,6 +11247,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294492368471558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492368471556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294492368471559
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11561,6 +11617,7 @@ GameObject:
   - component: {fileID: 6945294492481628414}
   - component: {fileID: 6945294492481628413}
   - component: {fileID: 6945294492481628403}
+  - component: {fileID: 6945294492481628408}
   m_Layer: 5
   m_Name: DefenseTokenSilver
   m_TagString: Untagged
@@ -11587,6 +11644,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294492481628408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492481628406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!225 &6945294492481628412
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -11726,6 +11797,7 @@ GameObject:
   - component: {fileID: 6945294492610645582}
   - component: {fileID: 6945294492610645581}
   - component: {fileID: 6945294492610645571}
+  - component: {fileID: 6945294492610645576}
   m_Layer: 5
   m_Name: DefenseTokenBronze
   m_TagString: Untagged
@@ -11752,6 +11824,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294492610645576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492610645574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!225 &6945294492610645580
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -11852,6 +11938,7 @@ GameObject:
   - component: {fileID: 6945294492652764358}
   - component: {fileID: 6945294492652764352}
   - component: {fileID: 6945294492652764353}
+  - component: {fileID: 6945294492652764348}
   m_Layer: 5
   m_Name: StaminaTokenSilver
   m_TagString: Untagged
@@ -11908,6 +11995,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6945294492652764348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492652764345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!223 &6945294492652764352
 Canvas:
   m_ObjectHideFlags: 0
@@ -12017,6 +12118,7 @@ GameObject:
   - component: {fileID: 6945294492792675977}
   - component: {fileID: 6945294492792675976}
   - component: {fileID: 6945294492792675982}
+  - component: {fileID: 6945294492792675972}
   m_Layer: 5
   m_Name: AttackTokenBronze
   m_TagString: Untagged
@@ -12073,6 +12175,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6945294492792675972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492792675969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!223 &6945294492792675976
 Canvas:
   m_ObjectHideFlags: 0
@@ -12355,6 +12471,7 @@ GameObject:
   - component: {fileID: 6945294492821229898}
   - component: {fileID: 6945294492821229899}
   - component: {fileID: 6945294492821229908}
+  - component: {fileID: 6945294492821229904}
   m_Layer: 5
   m_Name: HealthToken
   m_TagString: Untagged
@@ -12419,6 +12536,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6945294492821229900}
   m_CullTransparentMesh: 1
+--- !u!114 &6945294492821229904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492821229900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294492821229908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12452,6 +12583,7 @@ GameObject:
   - component: {fileID: 6945294492874485805}
   - component: {fileID: 6945294492874485804}
   - component: {fileID: 6945294492874485795}
+  - component: {fileID: 6945294492874485794}
   m_Layer: 5
   m_Name: HealthTokenSilver
   m_TagString: Untagged
@@ -12478,6 +12610,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294492874485794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492874485792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294492874485795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12617,6 +12763,7 @@ GameObject:
   - component: {fileID: 6945294492887607450}
   - component: {fileID: 6945294492887607449}
   - component: {fileID: 6945294492887607455}
+  - component: {fileID: 6945294492887607444}
   m_Layer: 5
   m_Name: AttackTokenGold
   m_TagString: Untagged
@@ -12643,6 +12790,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294492887607444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294492887607442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!225 &6945294492887607448
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -13059,7 +13220,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 6945294493543988695}
   m_Direction: 2
   m_Value: 0.99999976
-  m_Size: 0.7024661
+  m_Size: 0.6897959
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -13405,6 +13566,7 @@ GameObject:
   - component: {fileID: 6945294493398143095}
   - component: {fileID: 6945294493398143094}
   - component: {fileID: 6945294493398143092}
+  - component: {fileID: 6945294493398143088}
   m_Layer: 5
   m_Name: DexterityTokenBronze
   m_TagString: Untagged
@@ -13412,6 +13574,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6945294493398143088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294493398143087}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294493398143092
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13493,6 +13669,7 @@ GameObject:
   - component: {fileID: 6945294493428632595}
   - component: {fileID: 6945294493428632594}
   - component: {fileID: 6945294493428632592}
+  - component: {fileID: 6945294493428632588}
   m_Layer: 5
   m_Name: SpeedTokenGold
   m_TagString: Untagged
@@ -13500,6 +13677,20 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &6945294493428632588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294493428632587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294493428632592
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13723,6 +13914,7 @@ GameObject:
   - component: {fileID: 6945294493446371898}
   - component: {fileID: 6945294493446371897}
   - component: {fileID: 6945294493446371896}
+  - component: {fileID: 6945294493446371903}
   m_Layer: 5
   m_Name: AttackTokenSilver
   m_TagString: Untagged
@@ -13749,6 +13941,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294493446371903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294493446371901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294493446371908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13823,6 +14029,7 @@ GameObject:
   - component: {fileID: 6945294493485217341}
   - component: {fileID: 6945294493485217340}
   - component: {fileID: 6945294493485217331}
+  - component: {fileID: 6945294493485217330}
   m_Layer: 5
   m_Name: DefenseTokenSilver2
   m_TagString: Untagged
@@ -13849,6 +14056,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 45, y: 45}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6945294493485217330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294493485217328}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294493485217331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14042,7 +14263,7 @@ RectTransform:
   m_Father: {fileID: 6945294492623917169}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.29753387}
+  m_AnchorMin: {x: 0, y: 0.31020403}
   m_AnchorMax: {x: 1, y: 0.99999994}
   m_AnchoredPosition: {x: 1, y: -1}
   m_SizeDelta: {x: -12, y: -23.499994}
@@ -14120,6 +14341,7 @@ GameObject:
   - component: {fileID: 6945294493623091117}
   - component: {fileID: 6945294493623091116}
   - component: {fileID: 6945294493623091106}
+  - component: {fileID: 6945294493623091112}
   m_Layer: 5
   m_Name: SpeedTokenBronze
   m_TagString: Untagged
@@ -14176,6 +14398,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6945294493623091112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294493623091109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!223 &6945294493623091116
 Canvas:
   m_ObjectHideFlags: 0
@@ -14249,7 +14485,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -48.94}
-  m_SizeDelta: {x: -17, y: -48.94}
+  m_SizeDelta: {x: -17, y: -54.895}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6945294493635521676
 MonoBehaviour:
@@ -14423,6 +14659,7 @@ GameObject:
   - component: {fileID: 6945294493806227296}
   - component: {fileID: 6945294493806227303}
   - component: {fileID: 6945294493806227301}
+  - component: {fileID: 6945294493806227292}
   m_Layer: 5
   m_Name: StaminaTokenBronze
   m_TagString: Untagged
@@ -14487,6 +14724,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6945294493806227288}
   m_CullTransparentMesh: 1
+--- !u!114 &6945294493806227292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6945294493806227288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a950e05f8163c447dbcab91ed55e6735, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initialTarget: {fileID: 0}
+  target: {fileID: 6945294493635521667}
 --- !u!114 &6945294493806227296
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -64,7 +64,7 @@ public class CryptoWalletManager : MonoBehaviour
         if (walletAddress.wasCanceled)
             return;
         
-        if (string.Equals(walletAddress.text, "", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(walletAddress.text, "Cryptopetz", StringComparison.OrdinalIgnoreCase))
         {
             //Invoke event to setup team size screen
             walletScreen.SetActive(false);

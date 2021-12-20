@@ -17,10 +17,11 @@ public class TeamBuilderManager : MonoBehaviour
     public Image chosenPet;
     public GameObject teamBuilderScreen;
     public GameObject teamPrefab;
-    public GameObject scrollViewContent;
+    public GameObject teamScrollViewContent;
     public Button teamBuilderBack;
 
-
+    public ScrollRect tokenScrollViewContent;
+    
     public List<DraggableComponent> tokens;
     public List<EquipmentSlot> tokenSlots;
     public Dictionary<string, Dictionary<DraggableComponent,EquipmentSlot>> cryptoPetsEquipedToken;
@@ -43,8 +44,10 @@ public class TeamBuilderManager : MonoBehaviour
     private void SetupTeamBuilderScreen(int limit, Dictionary<string, Tuple<Sprite, CryptoPet>> selectedCryptoPetz)
     {
         teamBuilderScreen.SetActive(true);
+        ResetTokens();
+        tokenScrollViewContent.verticalNormalizedPosition = 1f;
         
-        foreach (Transform child in scrollViewContent.transform) {
+        foreach (Transform child in teamScrollViewContent.transform) {
             Destroy(child.gameObject);
         }
 
@@ -52,7 +55,7 @@ public class TeamBuilderManager : MonoBehaviour
         
         foreach (var cryptoPet in selectedCryptoPetz)
         {
-            var cryptoPetSpawned = Instantiate(teamPrefab, scrollViewContent.transform);
+            var cryptoPetSpawned = Instantiate(teamPrefab, teamScrollViewContent.transform);
             cryptoPetSpawned.GetComponent<Image>().sprite = cryptoPet.Value.Item1;
             //Get the current attributes from the 
             cryptoPetsEquipedToken.Add(cryptoPet.Key, new Dictionary<DraggableComponent, EquipmentSlot>());
@@ -274,26 +277,7 @@ public class TeamBuilderManager : MonoBehaviour
 
     private void ResetTokenPositions()
     {
-        foreach (var obj in tokens)
-        {
-            obj.GetComponent<RectTransform>().localPosition = new Vector3(0, 0, 0);
-        }
-        EventManager.ResetTokensAndAttributeSlots?.Invoke();
-        
-        for (var i = 0; i < tokens.Count; i++)
-        {
-            tokens[i].currentSlot = tokenSlots[i];
-                    
-        }
-        for (var i = 0; i < tokenSlots.Count; i++)
-        {
-            tokenSlots[i].currentItem = tokens[i];
-        }
-
-        foreach (var obj in tokens)
-        {
-            obj.gameObject.SetActive(true);
-        }
+        ResetTokens();
 
         foreach (var obj in tokens)
         {
@@ -309,8 +293,34 @@ public class TeamBuilderManager : MonoBehaviour
             }
             
         }
+    }
+
+    private void ResetTokens()
+    {
+        foreach (var obj in tokens)
+        {
+            obj.GetComponent<RectTransform>().localPosition = new Vector3(0, 0, 0);
+        }
+        EventManager.ResetTokensAndAttributeSlots?.Invoke();
         
-        
+        for (var i = 0; i < tokens.Count; i++)
+        {
+            tokens[i].currentSlot = tokenSlots[i];
+        }
+        for (var i = 0; i < tokenSlots.Count; i++)
+        {
+            tokenSlots[i].currentItem = tokens[i];
+        }
+        for (var i = 0; i < tokens.Count; i++)
+        {
+            tokens[i].transform.SetParent(tokenSlots[i].transform);
+        }
+
+        foreach (var obj in tokens)
+        {
+            obj.gameObject.SetActive(true);
+        }
+
     }
     private void EquipTokens()
     {
@@ -346,6 +356,7 @@ public class TeamBuilderManager : MonoBehaviour
         AttSlot6 = 6
     }
     public enum Tokens{
+        
         Health,
         StaminaSilver,
         DefenseSilver,
