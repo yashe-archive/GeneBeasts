@@ -35,6 +35,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		}
 		_canvas.sortingOrder = 2;
 		OnBeginDragHandler?.Invoke(eventData);
+		Debug.LogError("BEGIN");
 	}
 
 	public void OnDrag(PointerEventData eventData)
@@ -43,7 +44,6 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			return;
 		}
-
 		if (FollowCursor)
 		{
 			_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;

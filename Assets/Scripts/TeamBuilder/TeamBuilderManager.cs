@@ -365,9 +365,16 @@ public class TeamBuilderManager : MonoBehaviour
     
     public TMP_InputField inputField;
     public bool showTilesWhenNoTagFound;
+    public Button searchButton;
+    public TextMeshProUGUI noTokenFound;
     private void Start ()
     {
         inputField.onEndEdit.AddListener(Search);
+        searchButton.onClick.AddListener(()=>
+        {
+            Search(inputField.text);
+        });
+        noTokenFound.gameObject.SetActive(false);
     }
 
     private void Search(string inputFieldString)
@@ -388,8 +395,26 @@ public class TeamBuilderManager : MonoBehaviour
 
     private void RearrangeGrid(string searchTag)
     {
-        var visibleTiles = tokenSlots.Where(variable => searchTag == variable.currentItem.tokenType.ToString().ToLower()).ToList();
+       // var visibleTiles = tokenSlots.Where(variable => searchTag == variable.currentItem.tokenType.ToString().ToLower()).ToList();
+        var visibleTiles = new List<EquipmentSlot>();
+
+        if (!string.IsNullOrEmpty(searchTag))
+        {
+            foreach (var variable in tokenSlots)
+            {
+                if (variable.currentItem != null && variable.currentItem.gameObject.name.ToLower().Contains(searchTag))
+                    visibleTiles.Add(variable);
+            }
+        }
+        else
+        {
+            visibleTiles = tokenSlots;
+        }
+
         var tempTileList = visibleTiles.ToList();
+
+        noTokenFound.gameObject.SetActive(tempTileList.Count <= 0);
+
         var hiddenTiles = tokenSlots.Except(tempTileList).ToList();
         if (!showTilesWhenNoTagFound)
         {

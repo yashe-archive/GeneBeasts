@@ -32,15 +32,18 @@ public class EquipmentSlot : MonoBehaviour
 	{
 		draggable.transform.position = transform.position;
 		currentItem = draggable;
+		draggable.currentSlot.currentItem = null;
 		draggable.currentSlot = slot;
 		dropArea.DropConditions.Add(_disableDropCondition);
 		draggable.OnBeginDragHandler += CurrentItemOnBeginDrag;
+		Debug.LogError("BEGIN DRAG");
 	}
 
 	private void OnItemDroppedClicked(DraggableComponent draggable, EquipmentSlot slot)
 	{
 		draggable.transform.position = transform.position;
 		currentItem = draggable;
+		draggable.currentSlot.currentItem = null;
 		draggable.currentSlot = slot;
 		dropArea.DropConditions.Add(_disableDropCondition);
 	}
@@ -48,7 +51,10 @@ public class EquipmentSlot : MonoBehaviour
 	//Current item is being dragged so we listen for the EndDrag event
 	private void CurrentItemOnBeginDrag(PointerEventData eventData)
 	{
-		currentItem.OnEndDragHandler += CurrentItemEndDragHandler;
+		if (currentItem != null)
+		{
+			currentItem.OnEndDragHandler += CurrentItemEndDragHandler;
+		}
 	}
 
 	private void CurrentItemEndDragHandler(PointerEventData eventData, bool dropped)
