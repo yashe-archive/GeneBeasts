@@ -3,7 +3,7 @@
   "ability_slots": 2,
   "attribute_slots": 5,
   "attributes": {
-    "ATT": 5,
+    "ATT": 25,
     "DEF": 25,
     "DEX": 50,
     "HP": 80,
