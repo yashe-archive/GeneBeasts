@@ -74,7 +74,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		_canvas.sortingOrder = 1;
 		if (dropArea != null)
 		{
-			if (dropArea.Accepts(this))
+			if (dropArea.Accepts(this) && dropArea.GetComponent<EquipmentSlot>().currentItem == null)
 			{
 				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
 				OnEndDragHandler?.Invoke(eventData, true);
