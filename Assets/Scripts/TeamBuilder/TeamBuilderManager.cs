@@ -215,9 +215,10 @@ public class TeamBuilderManager : MonoBehaviour
     {
         if (!cryptoPetsEquipedToken[_currentSelectedCryptoPet].ContainsKey(obj))
         {
-            cryptoPetsEquipedToken[_currentSelectedCryptoPet].Add(obj,slot);
+            cryptoPetsEquipedToken[_currentSelectedCryptoPet].Add(obj, slot);
         }
         AddRemoveValuesFromSliders(obj.GetComponent<DraggableComponent>().tokenType, true);
+        
     }
 
     private void AddRemoveValuesFromSliders(Tokens tokenObj, bool addValue)
@@ -288,6 +289,7 @@ public class TeamBuilderManager : MonoBehaviour
                 {
                     if (keyValuePair.Value.ContainsKey(obj))
                     {
+                        obj.currentSlot.currentItem = null;
                         obj.gameObject.SetActive(false);
                     }
                 }

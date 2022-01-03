@@ -1,19 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 
 {
-	public event Action<PointerEventData> OnBeginDragHandler;
-	public event Action<PointerEventData, bool> OnEndDragHandler;
-	private static bool FollowCursor => true;
-
+	
 	public TeamBuilderManager.Tokens tokenType;
 	
 	public Vector3 startPosition;
-	private static bool CanDrag => true;
+	
 
 	private RectTransform _rectTransform;
 	private Canvas _canvas;
@@ -29,44 +25,29 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 
 	public void OnBeginDrag(PointerEventData eventData)
 	{
-		if (!CanDrag)
-		{
-			return;
-		}
-
+		
 		if (eventData.button != PointerEventData.InputButton.Left)
 		{
 			return;
 		}
 		_canvas.sortingOrder = 2;
-		OnBeginDragHandler?.Invoke(eventData);
 	}
 
 	public void OnDrag(PointerEventData eventData)
 	{
-		if (!CanDrag)
-		{
-			return;
-		}
 		if (eventData.button != PointerEventData.InputButton.Left)
 		{
 			return;
 		}
-		if (FollowCursor)
-		{
-			_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
-		}
+		
+		_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
+		
 	}
 
 	public void OnEndDrag(PointerEventData eventData)
 	{
-		if (!CanDrag)
-		{
-			return;
-		}
 		if (eventData.button != PointerEventData.InputButton.Left)
 		{
-			_rectTransform.anchoredPosition = startPosition;
 			return;
 		}
 
@@ -88,18 +69,15 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		_canvas.sortingOrder = 1;
 		if (dropArea != null)
 		{
-			if (dropArea.Accepts(this) && dropArea.GetComponent<EquipmentSlot>().currentItem == null)
+			if (dropArea.GetComponent<EquipmentSlot>().currentItem == null)
 			{
-				
-				OnEndDragHandler?.Invoke(eventData, true);
+				currentSlot.CurrentItemClickRemove(true);
 				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
 				transform.SetParent(dropArea.transform);
 				return;
 			}
 		}
-
 		_rectTransform.anchoredPosition = startPosition;
-		OnEndDragHandler?.Invoke(eventData, false);
 	}
 	
 

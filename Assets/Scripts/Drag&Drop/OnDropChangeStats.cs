@@ -15,7 +15,6 @@ public class OnDropChangeStats : MonoBehaviour
             if (variable.dropArea != null)
             {
                 variable.dropArea.OnDropHandler += OnItemDropped;
-                variable.dropArea.OnDropClickHandler += OnItemDropped;
             }
 
             variable.OnItemRemoved += OnItemRemoved;
@@ -36,7 +35,6 @@ public class OnDropChangeStats : MonoBehaviour
             if (variable.dropArea != null)
             {
                 variable.dropArea.OnDropHandler -= OnItemDropped;
-                variable.dropArea.OnDropClickHandler -= OnItemDropped;
             }
             variable.OnItemRemoved -= OnItemRemoved;
         }
@@ -55,10 +53,10 @@ public class OnDropChangeStats : MonoBehaviour
             {
                 foreach (var variable in equipmentSlot)
                 { 
-                    if (variable.dropArea.Accepts(obj.Key)  && obj.Value == variable && variable.currentItem == null)
+                    if (obj.Value == variable && variable.currentItem == null)
                     {
                         obj.Key.currentSlot.CurrentItemClickRemove(false);
-                        variable.dropArea.DropClicked(obj.Key, variable);
+                        variable.dropArea.Drop(obj.Key, variable);
                         obj.Key.transform.SetParent(variable.transform);
                         obj.Key.GetComponent<ClipRectToTarget>().CurrentlyInAttributes();
                         break;
@@ -69,10 +67,10 @@ public class OnDropChangeStats : MonoBehaviour
             {
                 foreach (var variable in originalSlots)
                 {
-                    if (variable.dropArea.Accepts(obj.Key) && obj.Value == variable && variable.currentItem == null)
+                    if (obj.Value == variable && variable.currentItem == null)
                     {
                         obj.Key.currentSlot.CurrentItemClickRemove(false);
-                        variable.dropArea.DropClicked(obj.Key, variable);
+                        variable.dropArea.Drop(obj.Key, variable);
                         obj.Key.transform.SetParent(variable.transform);
                         obj.Key.GetComponent<ClipRectToTarget>().CurrentlyInTokens();
                         break;
@@ -112,10 +110,10 @@ public class OnDropChangeStats : MonoBehaviour
         {
             foreach (var variable in equipmentSlot)
             {
-                if (variable.dropArea.Accepts(obj) && variable.currentItem == null)
+                if (variable.currentItem == null)
                 {
                     obj.currentSlot.CurrentItemClickRemove(true);
-                    variable.dropArea.DropClicked(obj,variable);
+                    variable.dropArea.Drop(obj,variable);
                     obj.transform.SetParent(variable.transform);
                     obj.GetComponent<ClipRectToTarget>().CurrentlyInAttributes();
                     break;
@@ -126,10 +124,10 @@ public class OnDropChangeStats : MonoBehaviour
         {
             foreach (var variable in originalSlots)
             {
-                if (variable.dropArea.Accepts(obj) && variable.currentItem == null)
+                if (variable.currentItem == null)
                 {
                     obj.currentSlot.CurrentItemClickRemove(true);
-                    variable.dropArea.DropClicked(obj, variable);
+                    variable.dropArea.Drop(obj, variable);
                     obj.transform.SetParent(variable.transform);
                     obj.GetComponent<ClipRectToTarget>().CurrentlyInTokens();
                     break;
