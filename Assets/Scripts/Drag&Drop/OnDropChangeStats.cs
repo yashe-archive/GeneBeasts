@@ -36,6 +36,7 @@ public class OnDropChangeStats : MonoBehaviour
             if (variable.dropArea != null)
             {
                 variable.dropArea.OnDropHandler -= OnItemDropped;
+                variable.dropArea.OnDropClickHandler -= OnItemDropped;
             }
             variable.OnItemRemoved -= OnItemRemoved;
         }

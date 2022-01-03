@@ -33,6 +33,11 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			return;
 		}
+
+		if (eventData.button != PointerEventData.InputButton.Left)
+		{
+			return;
+		}
 		_canvas.sortingOrder = 2;
 		OnBeginDragHandler?.Invoke(eventData);
 	}
@@ -40,6 +45,10 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 	public void OnDrag(PointerEventData eventData)
 	{
 		if (!CanDrag)
+		{
+			return;
+		}
+		if (eventData.button != PointerEventData.InputButton.Left)
 		{
 			return;
 		}
@@ -53,6 +62,11 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 	{
 		if (!CanDrag)
 		{
+			return;
+		}
+		if (eventData.button != PointerEventData.InputButton.Left)
+		{
+			_rectTransform.anchoredPosition = startPosition;
 			return;
 		}
 
@@ -76,8 +90,9 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			if (dropArea.Accepts(this) && dropArea.GetComponent<EquipmentSlot>().currentItem == null)
 			{
-				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
+				
 				OnEndDragHandler?.Invoke(eventData, true);
+				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
 				transform.SetParent(dropArea.transform);
 				return;
 			}
@@ -90,7 +105,13 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 
 	public void OnInitializePotentialDrag(PointerEventData eventData)
 	{
+		if (eventData.button != PointerEventData.InputButton.Left)
+		{
+			return;
+		}
+
 		startPosition = _rectTransform.anchoredPosition;
+		
 	}
 
 	public void OnPointerClick(PointerEventData eventData)

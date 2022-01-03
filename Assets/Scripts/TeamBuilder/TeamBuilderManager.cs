@@ -44,7 +44,8 @@ public class TeamBuilderManager : MonoBehaviour
     private void SetupTeamBuilderScreen(int limit, Dictionary<string, Tuple<Sprite, CryptoPet>> selectedCryptoPetz)
     {
         teamBuilderScreen.SetActive(true);
-        ResetTokens();
+        _currentSelectedCryptoPet = null;
+        
         tokenScrollViewContent.verticalNormalizedPosition = 1f;
         
         foreach (Transform child in teamScrollViewContent.transform) {
@@ -52,6 +53,7 @@ public class TeamBuilderManager : MonoBehaviour
         }
 
         cryptoPetsEquipedToken = new Dictionary<string, Dictionary<DraggableComponent,EquipmentSlot>>();
+        ResetTokens();
         
         foreach (var cryptoPet in selectedCryptoPetz)
         {
@@ -59,7 +61,6 @@ public class TeamBuilderManager : MonoBehaviour
             cryptoPetSpawned.GetComponent<Image>().sprite = cryptoPet.Value.Item1;
             //Get the current attributes from the 
             cryptoPetsEquipedToken.Add(cryptoPet.Key, new Dictionary<DraggableComponent, EquipmentSlot>());
-           
             
             cryptoPetSpawned.GetComponent<Button>().onClick.AddListener(delegate
             {
