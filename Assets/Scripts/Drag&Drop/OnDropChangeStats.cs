@@ -68,12 +68,11 @@ public class OnDropChangeStats : MonoBehaviour
         //         }
         //     }
         // }
-       
         foreach (var obj in objs)
         {
             foreach (var variable in equipmentSlot)
             {
-                if (variable.currentItem == null)
+                if (obj.Value == variable && variable.currentItem == null)
                 {
                     obj.Key.currentSlot.CurrentItemClickRemove(false);
                     variable.dropArea.Drop(obj.Key, variable);

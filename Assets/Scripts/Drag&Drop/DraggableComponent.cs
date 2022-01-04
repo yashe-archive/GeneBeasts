@@ -26,7 +26,8 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		_rectTransform = GetComponent<RectTransform>();
 		_canvas = GetComponentInParent<Canvas>();
 	}
-	
+
+	private bool isMoving = false;
 	
 	public void OnBeginDrag(PointerEventData eventData)
 	{
@@ -34,8 +35,9 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		if (eventData.button == PointerEventData.InputButton.Left)
 		{
 			_canvas.sortingOrder = 2;
+			isMoving = true;
 		}
-
+		
 	}
 
 	public void OnDrag(PointerEventData eventData)
@@ -44,6 +46,7 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			if (eventData.button == PointerEventData.InputButton.Left)
 			{
+				isMoving = true;
 				_canvas.sortingOrder = 2;
 				_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
 			}
@@ -68,40 +71,41 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 
 	public void OnEndDrag(PointerEventData eventData)
 	{
-		
-			if (eventData.button == PointerEventData.InputButton.Left)
+		if (eventData.button == PointerEventData.InputButton.Left)
+		{
+			var results = new List<RaycastResult>();
+			EventSystem.current.RaycastAll(eventData, results);
+
+			DropArea dropArea = null;
+
+			foreach (var result in results)
 			{
-				var results = new List<RaycastResult>();
-				EventSystem.current.RaycastAll(eventData, results);
-
-				DropArea dropArea = null;
-
-				foreach (var result in results)
-				{
-					dropArea = result.gameObject.GetComponent<DropArea>();
-
-					if (dropArea != null)
-					{
-						break;
-					}
-				}
-
+				dropArea = result.gameObject.GetComponent<DropArea>();
 
 				if (dropArea != null)
 				{
-					if (dropArea.GetComponent<EquipmentSlot>().currentItem == null)
-					{
-						currentSlot.CurrentItemClickRemove(true);
-						dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
-						transform.SetParent(dropArea.transform);
-						_canvas.sortingOrder = 1;
-						return;
-					}
+					break;
 				}
-
-				_rectTransform.anchoredPosition = startPosition;
-				_canvas.sortingOrder = 1;
 			}
+
+
+			if (dropArea != null)
+			{
+				if (dropArea.GetComponent<EquipmentSlot>().currentItem == null)
+				{
+					currentSlot.CurrentItemClickRemove(true);
+					dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
+					transform.SetParent(dropArea.transform);
+					_canvas.sortingOrder = 1;
+					isMoving = false;
+					return;
+				}
+			}
+
+			_rectTransform.anchoredPosition = startPosition;
+			_canvas.sortingOrder = 1;
+			isMoving = false;
+		}
 		
 	}
 
@@ -138,8 +142,9 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 		{
 			var clickCount = eventData.clickCount;
 
-			if (clickCount == 2)
+			if (clickCount == 2 && !isMoving)
 			{
+				//OnEndDrag(eventData);
 				EventManager.AddTokenToAttributes(this);
 			}
 		}
