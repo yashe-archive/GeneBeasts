@@ -1,8 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
+public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler, 
+	IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 
 {
 	
@@ -19,88 +22,127 @@ public class DraggableComponent : MonoBehaviour, IInitializePotentialDragHandler
 	
 	private void Awake()
 	{
+		Cursor.lockState = CursorLockMode.Confined;
 		_rectTransform = GetComponent<RectTransform>();
 		_canvas = GetComponentInParent<Canvas>();
 	}
-
+	
+	
 	public void OnBeginDrag(PointerEventData eventData)
 	{
-		
-		if (eventData.button != PointerEventData.InputButton.Left)
+
+		if (eventData.button == PointerEventData.InputButton.Left)
 		{
-			return;
+			_canvas.sortingOrder = 2;
 		}
-		_canvas.sortingOrder = 2;
+
 	}
 
 	public void OnDrag(PointerEventData eventData)
 	{
-		if (eventData.button != PointerEventData.InputButton.Left)
+		if (IsMouseOverGameWindow)
 		{
-			return;
+			if (eventData.button == PointerEventData.InputButton.Left)
+			{
+				_canvas.sortingOrder = 2;
+				_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
+			}
+			
 		}
-		
-		_rectTransform.anchoredPosition += eventData.delta / _canvas.scaleFactor;
-		
+		else
+		{
+			OnEndDrag(eventData);
+		}
+	}
+
+	bool IsMouseOverGameWindow
+	{
+		get
+		{
+			return !(   -0.5f > Input.mousePosition.x 
+			         || -0.5f > Input.mousePosition.y 
+			         || Screen.width+0.5f < Input.mousePosition.x
+			         || Screen.height+0.5f < Input.mousePosition.y);
+		}
 	}
 
 	public void OnEndDrag(PointerEventData eventData)
 	{
-		if (eventData.button != PointerEventData.InputButton.Left)
-		{
-			return;
-		}
-
-		var results = new List<RaycastResult>();
-		EventSystem.current.RaycastAll(eventData, results);
-
-		DropArea dropArea = null;
-
-		foreach (var result in results)
-		{
-			dropArea = result.gameObject.GetComponent<DropArea>();
-
-			if (dropArea != null)
+		
+			if (eventData.button == PointerEventData.InputButton.Left)
 			{
-				break;
-			}
-		}
+				var results = new List<RaycastResult>();
+				EventSystem.current.RaycastAll(eventData, results);
 
-		_canvas.sortingOrder = 1;
-		if (dropArea != null)
-		{
-			if (dropArea.GetComponent<EquipmentSlot>().currentItem == null)
-			{
-				currentSlot.CurrentItemClickRemove(true);
-				dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
-				transform.SetParent(dropArea.transform);
-				return;
+				DropArea dropArea = null;
+
+				foreach (var result in results)
+				{
+					dropArea = result.gameObject.GetComponent<DropArea>();
+
+					if (dropArea != null)
+					{
+						break;
+					}
+				}
+
+
+				if (dropArea != null)
+				{
+					if (dropArea.GetComponent<EquipmentSlot>().currentItem == null)
+					{
+						currentSlot.CurrentItemClickRemove(true);
+						dropArea.Drop(this, dropArea.GetComponent<EquipmentSlot>());
+						transform.SetParent(dropArea.transform);
+						_canvas.sortingOrder = 1;
+						return;
+					}
+				}
+
+				_rectTransform.anchoredPosition = startPosition;
+				_canvas.sortingOrder = 1;
 			}
-		}
-		_rectTransform.anchoredPosition = startPosition;
+		
 	}
-	
+
+// 	private void Update()
+// 	{
+// #if UNITY_EDITOR
+// 		if (Input.mousePosition.x == 0 || Input.mousePosition.y == 0 ||
+// 		    Input.mousePosition.x >= Handles.GetMainGameViewSize().x - 1 ||
+// 		    Input.mousePosition.y >= Handles.GetMainGameViewSize().y - 1)
+// 		{
+// 			Debug.LogError("EERRRR");
+// 			_rectTransform.anchoredPosition = startPosition;
+// 			_canvas.sortingOrder = 1;
+// 		}
+// #else
+//     if (Input.mousePosition.x == 0 || Input.mousePosition.y == 0 || Input.mousePosition.x >= Screen.width - 1 || 
+// Input.mousePosition.y >= Screen.height - 1) return;
+// 		
+// #endif
+// 	}
+
 
 	public void OnInitializePotentialDrag(PointerEventData eventData)
 	{
-		if (eventData.button != PointerEventData.InputButton.Left)
+		if (eventData.button == PointerEventData.InputButton.Left)
 		{
-			return;
+			startPosition = _rectTransform.anchoredPosition;
 		}
-
-		startPosition = _rectTransform.anchoredPosition;
-		
 	}
 
 	public void OnPointerClick(PointerEventData eventData)
 	{
-		var clickCount = eventData.clickCount;
-
-		if (clickCount == 2)
+		if (eventData.button == PointerEventData.InputButton.Left)
 		{
-			EventManager.AddTokenToAttributes(this);
+			var clickCount = eventData.clickCount;
+
+			if (clickCount == 2)
+			{
+				EventManager.AddTokenToAttributes(this);
+			}
 		}
 	}
-	
 	
 }

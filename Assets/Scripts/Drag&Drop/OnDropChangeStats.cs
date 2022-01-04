@@ -47,34 +47,40 @@ public class OnDropChangeStats : MonoBehaviour
 
     private void FillIntoAttributeSlots(Dictionary<DraggableComponent, EquipmentSlot> objs)
     {
+        // foreach (var obj in objs)
+        // {
+        //     if (obj.Key.currentSlot.slotType == TeamBuilderManager.SlotType.TokenSlot)
+        //     {
+        //         
+        //     }
+        //     else
+        //     {
+        //         foreach (var variable in originalSlots)
+        //         {
+        //             if (obj.Value == variable && variable.currentItem == null)
+        //             {
+        //                 obj.Key.currentSlot.CurrentItemClickRemove(false);
+        //                 variable.dropArea.Drop(obj.Key, variable);
+        //                 obj.Key.transform.SetParent(variable.transform);
+        //                 obj.Key.GetComponent<ClipRectToTarget>().CurrentlyInTokens();
+        //                 break;
+        //             }
+        //         }
+        //     }
+        // }
+       
         foreach (var obj in objs)
         {
-            if (obj.Key.currentSlot.slotType == TeamBuilderManager.SlotType.TokenSlot)
+            foreach (var variable in equipmentSlot)
             {
-                foreach (var variable in equipmentSlot)
-                { 
-                    if (obj.Value == variable && variable.currentItem == null)
-                    {
-                        obj.Key.currentSlot.CurrentItemClickRemove(false);
-                        variable.dropArea.Drop(obj.Key, variable);
-                        obj.Key.transform.SetParent(variable.transform);
-                        obj.Key.GetComponent<ClipRectToTarget>().CurrentlyInAttributes();
-                        break;
-                    }
-                }
-            }
-            else
-            {
-                foreach (var variable in originalSlots)
+                if (variable.currentItem == null)
                 {
-                    if (obj.Value == variable && variable.currentItem == null)
-                    {
-                        obj.Key.currentSlot.CurrentItemClickRemove(false);
-                        variable.dropArea.Drop(obj.Key, variable);
-                        obj.Key.transform.SetParent(variable.transform);
-                        obj.Key.GetComponent<ClipRectToTarget>().CurrentlyInTokens();
-                        break;
-                    }
+                    obj.Key.currentSlot.CurrentItemClickRemove(false);
+                    variable.dropArea.Drop(obj.Key, variable);
+                    obj.Key.transform.SetParent(variable.transform);
+                    obj.Key.gameObject.SetActive(true);
+                    obj.Key.GetComponent<ClipRectToTarget>().CurrentlyInAttributes();
+                    break;
                 }
             }
         }

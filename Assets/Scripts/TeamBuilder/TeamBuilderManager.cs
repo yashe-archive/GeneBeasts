@@ -279,8 +279,6 @@ public class TeamBuilderManager : MonoBehaviour
 
     private void ResetTokenPositions()
     {
-        ResetTokens();
-
         foreach (var obj in tokens)
         {
             foreach (var keyValuePair in cryptoPetsEquipedToken)
@@ -294,16 +292,11 @@ public class TeamBuilderManager : MonoBehaviour
                     }
                 }
             }
-            
         }
     }
 
     private void ResetTokens()
     {
-        foreach (var obj in tokens)
-        {
-            obj.GetComponent<RectTransform>().localPosition = new Vector3(0, 0, 0);
-        }
         EventManager.ResetTokensAndAttributeSlots?.Invoke();
         
         for (var i = 0; i < tokens.Count; i++)
@@ -322,6 +315,7 @@ public class TeamBuilderManager : MonoBehaviour
         foreach (var obj in tokens)
         {
             obj.gameObject.SetActive(true);
+            obj.GetComponent<RectTransform>().anchoredPosition = Vector3.zero;
         }
 
     }

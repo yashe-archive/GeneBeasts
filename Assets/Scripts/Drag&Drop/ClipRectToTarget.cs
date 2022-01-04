@@ -88,8 +88,11 @@ public class ClipRectToTarget : MonoBehaviour,  IInitializePotentialDragHandler,
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        canvasRenderer.DisableRectClipping();
-        moving = true;
+        if (eventData.button == PointerEventData.InputButton.Left)
+        {
+            canvasRenderer.DisableRectClipping();
+            moving = true;
+        }
     }
 
     public void CurrentlyInAttributes()
@@ -114,12 +117,15 @@ public class ClipRectToTarget : MonoBehaviour,  IInitializePotentialDragHandler,
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        moving = false;
-        if (transform.parent.GetComponent<EquipmentSlot>().slotType == TeamBuilderManager.SlotType.TokenSlot)
+        if (eventData.button == PointerEventData.InputButton.Left)
         {
-            target = initialTarget;
-            lastPos = Vector2.zero;
+            moving = false;
+            if (transform.parent.GetComponent<EquipmentSlot>().slotType == TeamBuilderManager.SlotType.TokenSlot)
+            {
+                target = initialTarget;
+                lastPos = Vector2.zero;
+            }
         }
-        
+
     }
 }
